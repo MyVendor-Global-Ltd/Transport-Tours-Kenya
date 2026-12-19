@@ -207,3 +207,28 @@ blockquote { max-width:950px; font:900 clamp(2.6rem, 6vw, 6.5rem)/.9 var(--displ
 .text-link:hover, .big-link:hover { transform:translateX(3px); }
 .service-row:hover .service-title { color:var(--coral); transition:color .2s ease; }
 @media (prefers-reduced-motion: reduce) { .header-cta, .round-arrow, .destination-card button, .text-link, .big-link { transition:none; } }
+
+.guide-hero { background-image:url('/images/coast.jpg'); }
+.guide-body { background:var(--paper); }
+.guide-lead { display:grid; grid-template-columns:1.1fr .9fr; align-items:end; gap:clamp(2rem,8vw,8rem); margin:4rem 0 3rem; }
+.guide-lead h2, .guide-faq > h2 { margin:0; font-size:clamp(2.8rem,6vw,6rem); }
+.guide-lead > p { max-width:34rem; color:var(--muted); font-size:1rem; line-height:1.75; }
+.guide-options { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); border:1px solid var(--line); }
+.guide-options article { padding:clamp(1.4rem,3vw,2.6rem); background:#e9e5dc; }
+.guide-options article > span { color:var(--coral); font:.64rem var(--mono); text-transform:uppercase; letter-spacing:.08em; }
+.guide-options h3 { margin:1.2rem 0 .75rem; font:900 clamp(1.8rem,3vw,3rem)/.9 var(--display); text-transform:uppercase; letter-spacing:-.06em; }
+.guide-options p { color:var(--muted); font-size:.88rem; line-height:1.7; }
+.guide-options .text-link { margin-top:1rem; }
+.guide-checklist { display:grid; grid-template-columns:.8fr 1.2fr; gap:2rem 5rem; margin-top:6rem; padding:clamp(1.5rem,4vw,4rem); background:var(--night); color:var(--white); }
+.guide-checklist .eyebrow { grid-column:1/-1; margin:0; color:var(--white); }
+.guide-checklist h2 { align-self:start; margin:0; font-size:clamp(2.5rem,5vw,5rem); }
+.guide-checklist ul { list-style:none; display:grid; gap:1.1rem; margin:0; padding:0; }
+.guide-checklist li { display:grid; grid-template-columns:1.2rem 1fr; gap:.8rem; color:rgba(246,244,237,.8); font-size:.85rem; line-height:1.55; }
+.guide-checklist li svg { width:1rem; color:var(--coral); }
+.guide-faq { background:#e9e5dc; }
+.guide-faq > h2 { margin:3rem 0; }
+.guide-faq-list { border-top:1px solid var(--line); margin:0 0 2rem; }
+.guide-faq-list details { border-bottom:1px solid var(--line); padding:1.25rem 0; }
+.guide-faq-list summary { cursor:pointer; font:800 clamp(1.1rem,2vw,1.6rem) var(--display); text-transform:uppercase; letter-spacing:-.04em; }
+.guide-faq-list details p { max-width:54rem; color:var(--muted); font-size:.9rem; line-height:1.75; }
+@media (max-width:800px) { .guide-lead, .guide-checklist { grid-template-columns:1fr; gap:1.5rem; } .guide-options { grid-template-columns:1fr; } .guide-checklist .eyebrow { grid-column:auto; } }
