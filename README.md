@@ -11,7 +11,7 @@ React / Express / tRPC / Drizzle starter, adapted from the Sandbox web-db-user t
 
 The Plan My Journey form posts to the Vercel serverless function at
 `/api/plan-journey`. Configure these environment variables in Vercel Project
-Settings → Environment Variables (and in a local `.env` when testing the API):
+Settings → Environment Variables:
 
 - `RESEND_API_KEY`: Resend API key.
 - `RESEND_FROM_EMAIL`: verified sender, for example `Transport & Tours Kenya <journeys@your-domain>`.
