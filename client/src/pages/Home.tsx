@@ -1,6 +1,7 @@
 import { ArrowDownRight, ArrowRight, ChevronDown, MapPin, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import DestinationCarousel from "../components/DestinationCarousel";
+import ExperienceScrollSequence from "../components/ExperienceScrollSequence";
 import SiteFooter from "../components/SiteFooter";
 
 const images = { hero: "/images/safari-drive-poster.webp", safari: "/images/safari-vehicle.jpg", nairobi: "/images/jkia-arrival.webp", coast: "/images/safari-drive-poster.webp", coastPalms: "/images/coast-palms.jpg", night: "/images/nairobi-night.jpg" };
@@ -68,32 +69,7 @@ export default function Home() {
     <section id="services" className="services-section dark-section section-pad"><div className="section-kicker light"><span>02</span><span className="kicker-line" /><span>Move well</span></div><div className="services-intro"><Reveal><h2>One road.<br /><em>Many ways to arrive.</em></h2></Reveal><Reveal><p className="light-muted">From the first airport welcome to the final ocean horizon, we coordinate the details that make Kenya feel easy.</p></Reveal></div><div className="service-layout"><div className="service-list">{services.map((service, index) => <button key={service.number} className={`service-row ${openService === index ? "active" : ""}`} onClick={() => setOpenService(index)}><span className="service-number">{service.number}</span><span className="service-title">{service.title}</span><ChevronDown className="service-chevron" /><span className="service-body">{service.body}</span></button>)}</div><div className="service-image-wrap"><img src={services[openService].image} alt={services[openService].title} /><div className="image-caption"><span>Current route</span><strong>{services[openService].title}</strong></div></div></div></section>
     <section id="approach" className="approach-section section-pad"><div className="section-kicker"><span>03</span><span className="kicker-line" /><span>Our standard</span></div><div className="approach-grid"><Reveal><h2>Small details.<br /><em>Big difference.</em></h2></Reveal><Reveal className="approach-copy"><p className="large-copy">We believe the best journeys feel natural because someone thought through everything before you arrived.</p><div className="proof-list">{proof.map(([num, title, body]) => <div className="proof-item" key={num}><span>{num}</span><div><h3>{title}</h3><p>{body}</p></div></div>)}</div></Reveal></div></section>
     <DestinationCarousel />
-    <section className="package-preview section-pad">
-      <div className="section-kicker"><span>05</span><span className="kicker-line" /><span>Go a little further</span></div>
-      <div className="package-preview-grid">
-        <Reveal><h2>Days worth<br /><em>remembering.</em></h2></Reveal>
-        <Reveal className="package-preview-copy">
-          <p>From Nairobi’s wild edge to the tea hills of Limuru, find an excursion that feels like your own.</p>
-          <div className="package-facts" aria-label="Day excursion facts">
-            <div><span>Day excursions</span><strong>6 listed</strong></div>
-            <div><span>Sample prices</span><strong>USD 150–260</strong></div>
-          </div>
-          <a className="text-link" href="/day-excursions">Explore day excursions <ArrowRight /></a>
-        </Reveal>
-      </div>
-      <div className="package-preview-grid safari-promo">
-        <Reveal><h2>Wild at<br /><em>your pace.</em></h2></Reveal>
-        <Reveal className="package-preview-copy">
-          <p>A considered Maasai Mara escape, with every transfer, stay, and game drive thoughtfully connected.</p>
-          <div className="package-facts package-facts-safari" aria-label="Maasai Mara Kichwa Tembo package facts">
-            <div><span>Duration</span><strong>3 nights · 4 days</strong></div>
-            <div><span>From</span><strong>USD 5,230 per person sharing</strong></div>
-            <div><span>Validity</span><strong>October – November</strong></div>
-          </div>
-          <a className="text-link" href="/signature-safaris">Explore signature safaris <ArrowRight /></a>
-        </Reveal>
-      </div>
-    </section>
+    <ExperienceScrollSequence motionAllowed={motionAllowed} />
     <section className="arrival-section section-pad"><div className="arrival-image"><img src="/images/jkia-arrival.webp" alt="Kenya Airways aircraft at Nairobi’s Jomo Kenyatta International Airport" loading="lazy" /><span>Arrival / Nairobi</span></div><div className="arrival-copy"><div className="section-kicker"><span>06</span><span className="kicker-line" /><span>From runway to road</span></div><Reveal><h2>Land well.<br /><em>Leave the logistics to us.</em></h2><p>At JKIA, the journey begins before the highway: a clear pickup, a little room after landing, then the road into Nairobi or onward across Kenya.</p><button className="text-link" onClick={openJourney}>Arrange an airport transfer <ArrowRight /></button><small>Aircraft shown for context; no airline affiliation implied. Photo: Zak H / Pexels.</small></Reveal></div></section>
     <section id="enquire" className="enquire-section"><div className="enquire-inner section-pad"><p className="eyebrow"><span className="eyebrow-dot" /> Start with a conversation</p><Reveal><h2>Where does<br /><em>Kenya start for you?</em></h2></Reveal><div className="enquire-bottom"><p>Share a few details and we’ll shape the right way to move, stay, and see more.</p><button className="big-link" onClick={openJourney}>Plan my journey <ArrowRight className="arrow-up-right" /></button></div></div></section>
     <SiteFooter />
