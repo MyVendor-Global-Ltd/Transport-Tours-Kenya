@@ -25,20 +25,23 @@ export default function ExperienceScrollSequence({ motionAllowed }: Props) {
   useEffect(() => {
     const marker = secondMarkerRef.current;
     if (!marker) return;
-    const update = (ratio: number) => setActiveIndex(ratio >= 0.45 ? 1 : 0);
-    const Observer = (window as Window & { IntersectionObserver?: typeof IntersectionObserver }).IntersectionObserver;
-    if (!Observer) {
-      const onScroll = () => {
+    let frame = 0;
+    const update = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
         const rect = marker.getBoundingClientRect();
-        update(rect.top < window.innerHeight * 0.55 && rect.bottom > window.innerHeight * 0.45 ? 0.5 : 0);
-      };
-      window.addEventListener("scroll", onScroll, { passive: true });
-      onScroll();
-      return () => window.removeEventListener("scroll", onScroll);
-    }
-    const observer = new Observer(([entry]) => update(entry.intersectionRatio), { threshold: [0, 0.45, 1] });
-    observer.observe(marker);
-    return () => observer.disconnect();
+        setActiveIndex(rect.top + rect.height / 2 <= window.innerHeight / 2 ? 1 : 0);
+      });
+    };
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
   }, []);
 
   useEffect(() => {
@@ -132,6 +135,9 @@ export default function ExperienceScrollSequence({ motionAllowed }: Props) {
       </div>
 
       <div ref={secondMarkerRef} className="experience-scroll-marker" aria-hidden="true" />
+      {Array.from({ length: 14 }, (_, index) => (index + 1) * 0.25).map(position => (
+        <span key={position} className="experience-story-snap-point" style={{ top: `${position * 100}svh` }} aria-hidden="true" />
+      ))}
     </section>
   );
 }
