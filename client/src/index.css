@@ -241,3 +241,92 @@ blockquote { max-width:950px; font:900 clamp(2.6rem, 6vw, 6.5rem)/.9 var(--displ
 .guide-faq-list summary { cursor:pointer; font:800 clamp(1.1rem,2vw,1.6rem) var(--display); text-transform:uppercase; letter-spacing:-.04em; }
 .guide-faq-list details p { max-width:54rem; color:var(--muted); font-size:.9rem; line-height:1.75; }
 @media (max-width:800px) { .guide-lead, .guide-checklist { grid-template-columns:1fr; gap:1.5rem; } .guide-options { grid-template-columns:1fr; } .guide-checklist .eyebrow { grid-column:auto; } }
+
+
+/* Editorial destination carousel: the established palette, with factual trip notes. */
+.destination-head h2 { margin-bottom:1.3rem; }
+.destination-head > p { position:static; max-width:34rem; margin:0; }
+.destination-feature { padding-top:0; padding-bottom:8rem; }
+.destination-stage { position:relative; isolation:isolate; display:grid; grid-template-columns:minmax(0,1fr) 350px; align-items:stretch; min-height:620px; overflow:hidden; background:#26332e; color:var(--white); }
+.destination-stage::after { content:""; position:absolute; z-index:-1; inset:0; background:linear-gradient(90deg,rgba(12,19,16,.68),rgba(12,19,16,.24) 55%,rgba(12,19,16,.28)),linear-gradient(0deg,rgba(12,19,16,.46),transparent 72%); }
+.destination-stage-image { position:absolute; z-index:-2; inset:0; width:100%; height:100%; object-fit:cover; animation:destination-arrive .7s ease both; }
+@keyframes destination-arrive { from { opacity:.65; transform:scale(1.025); } to { opacity:1; transform:scale(1); } }
+.destination-stage-copy { position:relative; z-index:1; align-self:end; max-width:760px; padding:clamp(2rem,5vw,4.5rem); }
+.destination-eyebrow { display:flex; align-items:center; gap:.55rem; margin:0 0 1.4rem; color:var(--coral); font:.64rem var(--mono); letter-spacing:.09em; text-transform:uppercase; }
+.destination-eyebrow svg { width:.9rem; height:.9rem; }
+.destination-stage-copy h3 { margin:0; font:900 clamp(3.4rem,8vw,8rem)/.82 var(--display); letter-spacing:-.075em; text-transform:uppercase; }
+.destination-description { max-width:34rem; margin:1.3rem 0 0; color:rgba(246,244,237,.83); font-size:.94rem; line-height:1.7; }
+.destination-action { display:inline-flex; align-items:center; gap:.75rem; margin-top:1.5rem; padding-bottom:.6rem; border-bottom:1px solid rgba(246,244,237,.6); color:var(--white); font-size:.78rem; font-weight:700; }
+.destination-action svg { width:1rem; transition:transform .2s ease; }
+.destination-action:hover svg { transform:translateX(4px); }
+.destination-thumbnails { display:flex; flex-wrap:wrap; gap:.55rem; margin-top:2rem; }
+.destination-thumbnails button { display:flex; align-items:center; gap:.55rem; min-height:48px; padding:.35rem .65rem .35rem .35rem; border:1px solid rgba(246,244,237,.38); color:var(--white); background:rgba(17,26,23,.4); cursor:pointer; transition:background .2s,border-color .2s; }
+.destination-thumbnails button:hover, .destination-thumbnails button.is-active { border-color:var(--coral); background:rgba(17,26,23,.78); }
+.destination-thumbnails img { width:42px; height:36px; object-fit:cover; }
+.destination-thumbnails span { font:.58rem var(--mono); text-transform:uppercase; letter-spacing:.04em; }
+.destination-dashboard { position:relative; z-index:1; align-self:end; margin:1.5rem 1.5rem 5rem 0; padding:1.35rem 1.4rem 1.15rem; border:1px solid rgba(246,244,237,.26); background:rgba(17,26,23,.79); backdrop-filter:blur(12px); }
+.destination-dashboard-label { display:flex; justify-content:space-between; gap:.5rem; padding-bottom:1rem; color:rgba(246,244,237,.62); font:.59rem var(--mono); letter-spacing:.1em; text-transform:uppercase; }
+.destination-dashboard-label b { color:var(--coral); font-weight:500; }
+.destination-fact { display:grid; gap:.42rem; padding:.95rem 0; border-top:1px solid rgba(246,244,237,.17); }
+.destination-fact span, .destination-dashboard-foot { color:rgba(246,244,237,.56); font:.57rem var(--mono); letter-spacing:.09em; text-transform:uppercase; }
+.destination-fact strong { font:800 clamp(1.15rem,2vw,1.55rem)/1.1 var(--display); text-transform:uppercase; letter-spacing:-.03em; }
+.destination-dashboard-rule { height:1px; margin:1rem 0 .8rem; background:rgba(246,244,237,.17); }
+.destination-arrows { position:absolute; z-index:2; top:1.2rem; right:1.2rem; display:flex; gap:.5rem; }
+.destination-arrows button { display:grid; place-items:center; width:2.65rem; height:2.65rem; border:1px solid rgba(246,244,237,.62); border-radius:50%; color:var(--white); background:rgba(17,26,23,.34); cursor:pointer; transition:background .2s,transform .2s; }
+.destination-arrows button:hover { transform:translateY(-2px); background:var(--coral); }
+.destination-arrows svg { width:1rem; height:1rem; }
+.destination-slide-count { position:absolute; z-index:2; right:1.65rem; bottom:1.6rem; display:flex; align-items:center; gap:.55rem; color:var(--white); font:.61rem var(--mono); }
+.destination-slide-count i { width:2rem; height:1px; background:rgba(246,244,237,.65); }
+.destination-stage:focus-visible { outline:2px solid var(--coral); outline-offset:4px; }
+
+/* Shared MotionSites-inspired footer structure, expressed in TTK's visual language. */
+.footer-top { align-items:flex-start; padding-bottom:5rem; }
+.footer-brand { flex:0 0 200px; }
+.footer-brand .wordmark { color:var(--white); }
+.footer-brand p { margin-bottom:0; }
+.footer-links { display:grid; grid-template-columns:repeat(3,minmax(130px,1fr)); gap:clamp(1.3rem,4vw,4rem); width:min(100%,850px); }
+.footer-links > div { min-width:0; gap:.8rem; }
+.footer-links a, .footer-links span:not(.footer-label) { line-height:1.55; }
+.footer-bottom { align-items:center; }
+.footer-bottom a { color:rgba(246,244,237,.65); }
+.footer-bottom a:hover { color:var(--white); }
+@media (max-width:1000px) {
+  .destination-stage { grid-template-columns:minmax(0,1fr) 310px; }
+  .destination-stage-copy { padding:2.5rem; }
+  .destination-dashboard { margin-bottom:5rem; }
+  .footer-links { gap:1.5rem; }
+}
+@media (max-width:800px) {
+  .destination-feature { padding-bottom:5.5rem; }
+  .destination-stage { grid-template-columns:1fr; min-height:760px; }
+  .destination-stage-copy { align-self:end; padding:7rem 1.25rem 1.5rem; }
+  .destination-stage-copy h3 { font-size:clamp(3.3rem,15vw,5.3rem); }
+  .destination-description { font-size:.88rem; }
+  .destination-dashboard { width:auto; margin:0 1.25rem 5.6rem; padding:1.1rem; }
+  .destination-fact { grid-template-columns:.75fr 1.25fr; align-items:center; }
+  .destination-fact strong { font-size:1.1rem; }
+  .destination-thumbnails { gap:.35rem; }
+  .destination-thumbnails button { flex:1 1 30%; gap:.35rem; padding:.3rem; }
+  .destination-thumbnails img { width:32px; height:32px; }
+  .destination-thumbnails span { font-size:.5rem; }
+  .destination-arrows { top:1rem; right:1rem; }
+  .destination-slide-count { right:1.2rem; bottom:1.2rem; }
+  .footer-links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2rem 1rem; }
+  .footer-links > div { min-width:0; }
+  .footer-links > div:last-child { grid-column:1/-1; }
+  .footer-top { padding-bottom:3rem; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .destination-stage-image { animation:none; }
+  .destination-thumbnails button, .destination-arrows button, .destination-action svg { transition:none; }
+}
+
+.package-facts { display:grid; grid-template-columns:1fr 1fr; margin-top:1.35rem; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.package-facts > div { display:grid; gap:.45rem; padding:1rem .8rem 1rem 0; }
+.package-facts > div + div { padding-left:1rem; border-left:1px solid var(--line); }
+.package-facts span { color:var(--muted); font:.57rem var(--mono); letter-spacing:.08em; text-transform:uppercase; }
+.package-facts strong { font:800 clamp(1rem,1.5vw,1.25rem)/1.15 var(--display); text-transform:uppercase; letter-spacing:-.025em; }
+.package-facts-safari { grid-template-columns:1fr; }
+.package-facts-safari > div + div { padding-left:0; border-left:0; border-top:1px solid var(--line); }
+@media (max-width:800px) { .package-facts { margin-top:1rem; } .package-facts > div { padding:.85rem .55rem .85rem 0; } .package-facts > div + div { padding-left:.55rem; } .package-facts-safari { grid-template-columns:1fr 1fr; } .package-facts-safari > div:nth-child(3) { grid-column:1/-1; border-top:1px solid var(--line); } .package-facts-safari > div:nth-child(2) { border-left:1px solid var(--line); padding-left:.55rem; } .package-facts-safari > div:nth-child(3) { padding-left:0; }
+}
