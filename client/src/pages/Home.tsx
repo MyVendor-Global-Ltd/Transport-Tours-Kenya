@@ -1,9 +1,10 @@
-import { ArrowDownRight, ArrowRight, ChevronDown, MapPin, Menu, X } from "lucide-react";
+import { ArrowDownRight, ArrowRight, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import DestinationCarousel from "../components/DestinationCarousel";
 import ExperienceScrollSequence from "../components/ExperienceScrollSequence";
 import TransportServiceShowcase from "../components/TransportServiceShowcase";
 import KenyaSeasonalCalendar from "../components/KenyaSeasonalCalendar";
+import KenyaMegaMenu from "../components/KenyaMegaMenu";
 import SiteFooter from "../components/SiteFooter";
 
 const images = { hero: "/images/safari-drive-poster.webp", safari: "/images/safari-vehicle.jpg", nairobi: "/images/jkia-arrival.webp", coast: "/images/safari-drive-poster.webp", coastPalms: "/images/coast-palms.jpg", night: "/images/nairobi-night.jpg" };
@@ -26,6 +27,7 @@ function Reveal({ children, className = "" }: { children: React.ReactNode; class
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [megaMenuOpen, setMegaMenuOpen] = useState(false);
   const [openService, setOpenService] = useState(0);
   const [journeyOpen, setJourneyOpen] = useState(false);
   const [sending, setSending] = useState(false);
@@ -58,11 +60,11 @@ export default function Home() {
     <header className={`site-header ${menuOpen ? "header-open" : ""}`}>
       <button className="wordmark" aria-label="Transport and Tours Kenya home" onClick={() => scrollTo("top")}><span className="wordmark-mark">TTK<span /></span><span className="wordmark-copy">Transport<br />& tours kenya</span></button>
       <nav className="desktop-nav" aria-label="Main navigation">
-        <div className="nav-dropdown"><button aria-haspopup="true">Transport <ChevronDown /></button><div className="dropdown-panel"><button onClick={() => scrollTo("services")}>Airport transfers</button><button onClick={() => scrollTo("services")}>Corporate travel</button><button onClick={() => scrollTo("services")}>Weddings & events</button><button onClick={() => scrollTo("services")}>Long-distance & intercity</button><button onClick={() => scrollTo("services")}>Vehicle hire</button></div></div>
-        <div className="nav-dropdown"><button aria-haspopup="true">Tours <ChevronDown /></button><div className="dropdown-panel"><a href="/signature-safaris">Safaris</a><a href="/day-excursions">Day excursions</a><button onClick={() => scrollTo("destinations")}>Destinations</button><a href="/kenya-travel-guide">Kenya travel guide</a><button onClick={openJourney}>Custom journeys</button></div></div>
+        <button onClick={() => setMegaMenuOpen(true)} className="mega-menu-trigger">Explore <span className="mega-menu-hint">destinations & transport</span></button>
         <button onClick={() => scrollTo("services")}>Fleet</button><button onClick={() => scrollTo("approach")}>About</button><button onClick={() => scrollTo("enquire")}>Contact</button>
       </nav>
       <button className="header-cta" onClick={openJourney}>Plan your journey <ArrowRight className="arrow-up-right" /></button>
+      {megaMenuOpen && <KenyaMegaMenu isOpen={megaMenuOpen} onClose={() => setMegaMenuOpen(false)} />}
       <button className="menu-button" aria-label={menuOpen ? "Close menu" : "Open menu"} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
       {menuOpen && <nav className="mobile-nav"><button onClick={() => scrollTo("services")}>Transport services</button><a href="/day-excursions">Day excursions</a><a href="/signature-safaris">Signature safaris</a><a href="/kenya-travel-guide">Kenya travel guide</a><button onClick={() => scrollTo("destinations")}>Destinations</button><button onClick={() => scrollTo("approach")}>About</button><button onClick={openJourney}>Plan your journey</button></nav>}
     </header>

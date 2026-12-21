@@ -26,6 +26,30 @@ a { text-decoration: none; }
 .header-cta:hover { background:var(--white); color:var(--ink); }
 .arrow-up-right { width: 1rem; height: 1rem; transform: rotate(-45deg); }
 .menu-button, .mobile-nav { display:none; }
+
+/* Mega-menu trigger */
+.mega-menu-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  color: inherit;
+  font: 500 .66rem var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  opacity: .82;
+  cursor: pointer;
+  transition: opacity .25s;
+  padding: 0;
+  border: none;
+  background: none;
+}
+.mega-menu-trigger:hover { opacity: 1; }
+.mega-menu-hint {
+  display: inline-block;
+  font-size: .58rem;
+  opacity: .7;
+  margin-top: .05rem;
+}
 .hero { height: min(900px, 100svh); min-height: 680px; position:relative; background:#29352d; color:var(--white); display:flex; align-items:flex-end; }
 .hero-image { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center; filter:saturate(.78); animation:hero-drift 18s ease-out both; }
 .hero-video { object-position:center 56%; }
