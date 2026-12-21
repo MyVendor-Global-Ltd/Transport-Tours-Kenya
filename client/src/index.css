@@ -127,6 +127,78 @@ blockquote { max-width:950px; font:900 clamp(2.6rem, 6vw, 6.5rem)/.9 var(--displ
 @media (max-width: 800px) { .section-pad { padding-top:5.5rem; padding-bottom:5.5rem; } .desktop-nav, .header-cta { display:none; } .menu-button { display:block; color:inherit; cursor:pointer; } .menu-button svg { width:1.35rem; } .mobile-nav { position:absolute; display:flex; flex-direction:column; gap:1.6rem; top:4.5rem; left:1rem; right:1rem; padding:1.5rem; background:rgba(17,26,23,.96); border:1px solid rgba(255,255,255,.2); } .hero { min-height:680px; } .hero-content { padding-bottom:3rem; } .hero h1 { font-size:clamp(3.7rem, 15vw, 6.4rem); } .hero-bottom { gap:2rem; } .hero-bottom p { font-size:.88rem; } .hero-index { bottom:3rem; display:none; } .intro-grid, .approach-grid, .service-layout { grid-template-columns:1fr; gap:3rem; margin-top:3rem; } h2 { font-size:clamp(3.15rem, 15vw, 5rem); } .services-intro { display:block; margin-top:3rem; } .services-intro > div:last-child { margin-top:2rem; } .service-layout { margin-top:3.5rem; } .service-image-wrap { min-height:360px; } .service-image-wrap img { min-height:360px; } .destination-head h2 { margin-top:3rem; } .destination-head > p { position:static; margin:2rem 0 0; } .destination-rail { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; padding-right:0; } .destination-card { min-width:82vw; min-height:500px; scroll-snap-align:start; } .quote-section { min-height:470px; } .arrival-section { grid-template-columns:1fr; gap:2.5rem; } .arrival-image { min-height:390px; } .arrival-copy h2 { margin-top:2rem; } .enquire-bottom, .footer-top, .footer-bottom { display:block; } .enquire-bottom .big-link { margin-top:2rem; } .footer-links { margin-top:3rem; gap:3rem; flex-wrap:wrap; } .footer-bottom span { display:block; margin-top:.8rem; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } .reveal { opacity:1; transform:none; } }
 
+/* Kenya Seasonal Calendar */
+.seasonal-calendar .calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+.seasonal-calendar .calendar-mobile {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.seasonal-calendar .calendar-mobile::-webkit-scrollbar {
+  display: none;
+}
+.seasonal-calendar .calendar-mobile > div {
+  scroll-snap-align: start;
+  flex: 0 0 auto;
+}
+.seasonal-calendar .calendar-header .section-kicker.light {
+  color: var(--white);
+}
+.seasonal-calendar h2 {
+  font-family: var(--display);
+  font-weight: 900;
+  letter-spacing: -0.075em;
+  text-transform: uppercase;
+  line-height: 0.86;
+  margin: 1.4rem 0;
+  font-size: clamp(3.3rem, 8vw, 8rem);
+}
+.seasonal-calendar h2 em {
+  color: var(--coral);
+  font-style: normal;
+}
+.seasonal-calendar .calendar-header p.text-muted {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.75;
+  max-width: 42rem;
+}
+.seasonal-calendar .calendar-header .flex.flex-wrap.gap-2.mb-8 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+.seasonal-calendar .calendar-header .grid.grid-cols-1.md\:grid-cols-3.gap-4.mb-8 {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+@media (min-width: 768px) {
+  .seasonal-calendar .calendar-header .grid.grid-cols-1.md\:grid-cols-3.gap-4.mb-8 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.seasonal-calendar .calendar-header .flex.items-center.justify-between.mb-6 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+.seasonal-calendar .calendar-grid {
+  margin-bottom: 2rem;
+}
+.seasonal-calendar .calendar-mobile {
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+}
+
 /* Progressive enhancements: preserve the established palette and typography. */
 .desktop-nav { gap: 1.35rem; margin-left: 2rem; align-items: center; }
 .desktop-nav button, .nav-dropdown > button { display:inline-flex; align-items:center; gap:.35rem; }

@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import DestinationCarousel from "../components/DestinationCarousel";
 import ExperienceScrollSequence from "../components/ExperienceScrollSequence";
 import TransportServiceShowcase from "../components/TransportServiceShowcase";
+import KenyaSeasonalCalendar from "../components/KenyaSeasonalCalendar";
 import SiteFooter from "../components/SiteFooter";
 
 const images = { hero: "/images/safari-drive-poster.webp", safari: "/images/safari-vehicle.jpg", nairobi: "/images/jkia-arrival.webp", coast: "/images/safari-drive-poster.webp", coastPalms: "/images/coast-palms.jpg", night: "/images/nairobi-night.jpg" };
@@ -71,6 +72,7 @@ export default function Home() {
     <section id="approach" className="approach-section section-pad"><div className="section-kicker"><span>03</span><span className="kicker-line" /><span>Our standard</span></div><div className="approach-grid"><Reveal><h2>Small details.<br /><em>Big difference.</em></h2></Reveal><Reveal className="approach-copy"><p className="large-copy">We believe the best journeys feel natural because someone thought through everything before you arrived.</p><div className="proof-list">{proof.map(([num, title, body]) => <div className="proof-item" key={num}><span>{num}</span><div><h3>{title}</h3><p>{body}</p></div></div>)}</div></Reveal></div></section>
     <DestinationCarousel />
     <ExperienceScrollSequence motionAllowed={motionAllowed} />
+    <KenyaSeasonalCalendar />
     <section className="arrival-section section-pad"><div className="arrival-image"><img src="/images/jkia-arrival.webp" alt="Kenya Airways aircraft at Nairobi’s Jomo Kenyatta International Airport" loading="lazy" /><span>Arrival / Nairobi</span></div><div className="arrival-copy"><div className="section-kicker"><span>06</span><span className="kicker-line" /><span>From runway to road</span></div><Reveal><h2>Land well.<br /><em>Leave the logistics to us.</em></h2><p>At JKIA, the journey begins before the highway: a clear pickup, a little room after landing, then the road into Nairobi or onward across Kenya.</p><button className="text-link" onClick={openJourney}>Arrange an airport transfer <ArrowRight /></button><small>Aircraft shown for context; no airline affiliation implied. Photo: Zak H / Pexels.</small></Reveal></div></section>
     <section id="enquire" className="enquire-section"><div className="enquire-inner section-pad"><p className="eyebrow"><span className="eyebrow-dot" /> Start with a conversation</p><Reveal><h2>Where does<br /><em>Kenya start for you?</em></h2></Reveal><div className="enquire-bottom"><p>Share a few details and we’ll shape the right way to move, stay, and see more.</p><button className="big-link" onClick={openJourney}>Plan my journey <ArrowRight className="arrow-up-right" /></button></div></div></section>
     <SiteFooter />
