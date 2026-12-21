@@ -27,6 +27,99 @@ a { text-decoration: none; }
 .arrow-up-right { width: 1rem; height: 1rem; transform: rotate(-45deg); }
 .menu-button, .mobile-nav { display:none; }
 
+/* Testimonials section — dark editorial */
+.testimonials-section {
+  background: #18120e;
+  color: var(--white);
+}
+.testimonials-wrap {
+  width: 100%;
+}
+.testimonials-anchor {
+  border-color: rgba(255,255,255,0.08);
+}
+.testimonials-eyebrow span {
+  background: #d97724;
+}
+.testimonials-headline {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  line-height: 1.05;
+  margin: 0 0 1.5rem;
+}
+.testimonials-headline .italic {
+  color: #d97724;
+  font-style: italic;
+}
+.testimonials-rating span:first-child {
+  font-family: var(--display);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+}
+.testimonials-readall {
+  margin-top: 1rem;
+}
+.testimonials-badge {
+  margin-top: auto;
+}
+.testimonials-cards {
+  min-height: 60vh;
+}
+.testimonial-scroll {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.testimonial-scroll::-webkit-scrollbar { display: none; }
+.testimonial-card {
+  scroll-snap-align: start;
+  min-width: 420px;
+}
+.testimonial-quote {
+  font-family: var(--display);
+  margin: 0 0 1.5rem;
+}
+.testimonial-attribution span:first-child {
+  font-family: var(--display);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+.testimonial-attribution span:last-child {
+  margin-top: 0.25rem;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .testimonials-wrap {
+    flex-direction: column;
+  }
+  .testimonials-anchor {
+    border-right: none;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    w-full: auto;
+  }
+  .testimonials-cards {
+    min-height: auto;
+    padding-bottom: 2rem;
+  }
+}
+@media (max-width: 768px) {
+  .testimonial-scroll {
+    gap: 1rem;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+  .testimonial-card {
+    min-width: unset;
+    flex: 0 0 calc(100% - 2rem);
+  }
+}
+
 /* Mega-menu trigger */
 .mega-menu-trigger {
   display: inline-flex;
