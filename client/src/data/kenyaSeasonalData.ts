@@ -149,20 +149,6 @@ export const KENYA_SEASONAL_DATA: RegionData[] = [
         imageAlt: "Wildebeest migration crossing the Mara River",
         imageCredit: "Luke Michael / Pexels",
       },
-      {
-        id: "mara-calving",
-        months: [0, 1],
-        label: "Wildebeest Calving Season",
-        trigger:
-          "Wildebeest Calving Season — thousands of calves born on the southern plains, predators close behind.",
-        landscape:
-          "Golden short-grass plains, tender new life, high predator activity around the herds.",
-        cta: "Book 4x4 Transport for Calving Season",
-        image:
-          "https://images.unsplash.com/photo-1516244770380-3999616231e1?w=800&q=80",
-        imageAlt: "Wildebeest calves on the savanna",
-        imageCredit: "Mikhail Nilov / Pexels",
-      },
     ],
     heroImage:
       "https://images.unsplash.com/photo-1533234433371-2a20e2a4c872?w=1200&q=80",

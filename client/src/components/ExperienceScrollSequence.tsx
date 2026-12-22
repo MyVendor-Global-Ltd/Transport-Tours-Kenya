@@ -183,7 +183,7 @@ export default function ExperienceScrollSequence({ motionAllowed }: Props) {
       </div>
 
       <div ref={secondMarkerRef} className="experience-scroll-marker" aria-hidden="true" />
-      {Array.from({ length: 14 }, (_, index) => (index + 1) * 0.25).map(position => (
+      {[0.8, 1.2].map(position => (
         <span key={position} className="experience-story-snap-point" style={{ top: `${position * 100}svh` }} aria-hidden="true" />
       ))}
     </section>

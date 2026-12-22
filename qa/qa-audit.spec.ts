@@ -132,6 +132,20 @@ test.describe("desktop (1440x900)", () => {
     await expect.poll(() => page.locator(".mega-photo img").getAttribute("src")).not.toBe(initialImage);
     await expect(page.getByRole("link", { name: /Diani Beach/ })).toBeVisible();
   });
+  test("season calendar changes its photo preview and pre-fills the journey modal", async ({ page }) => {
+    await page.goto("/", { waitUntil: "domcontentloaded", timeout: 30000 });
+    await page.getByRole("button", { name: /Kenyan Coast/ }).click();
+    await page.getByRole("button", { name: /January:/ }).focus();
+    await expect(page.locator(".calendar-feature-kicker")).toContainText("January");
+    await expect(page.locator(".calendar-feature > img")).toHaveAttribute("src", "/images/coast.jpg");
+    await page.getByRole("button", { name: /August:/ }).click();
+    await expect(page.getByRole("dialog")).toBeVisible();
+    await expect(page.locator('select[name="journeyType"]')).toHaveValue("Tour");
+    await expect(page.locator('input[name="destination"]')).toHaveValue(/Kenyan Coast.*August safari/);
+    const today = new Date();
+    const year = today.getFullYear() + (today.getMonth() >= 7 ? 1 : 0);
+    await expect(page.locator('input[name="startDate"]')).toHaveValue(`${year}-08-01`);
+  });
 });
 
 test.describe("tablet (768x1024)", () => {
@@ -212,6 +226,16 @@ test.describe("mobile (390x844)", () => {
     await checkContrast(page, "mobile");
 
     await page.screenshot({ path: "screenshots/contrast-mobile.png", fullPage: true });
+  });
+
+  test("season calendar is usable on mobile and opens the selected month", async ({ page }) => {
+    await page.goto("/", { waitUntil: "domcontentloaded", timeout: 30000 });
+    await page.locator("#kenya-seasonal-calendar").scrollIntoViewIfNeeded();
+    await page.getByRole("button", { name: /Amboseli & Tsavo/ }).click();
+    await page.getByRole("button", { name: /September:/ }).click();
+    await expect(page.getByRole("dialog")).toBeVisible();
+    await expect(page.locator('input[name="destination"]')).toHaveValue(/Amboseli & Tsavo.*September safari/);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   });
 
   test("safari route retains all 13 itinerary disclosures and its enquiry path", async ({ page }) => {

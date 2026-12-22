@@ -25,6 +25,7 @@ const excursions = [
   ["Brown’s Food & Cheese Farm", "USD 160 via Noah van", "Tour an organic farm, see artisan cheese-making and enjoy a tasting and three-course meal. Includes entry, lunch and transport; personal expenses excluded."],
 ];
 function Reveal({ children, className = "" }: { children: React.ReactNode; className?: string }) { return <div className={`reveal ${className}`}>{children}</div>; }
+type JourneyPrefill = { journeyType: string; destination: string; startDate: string };
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -32,6 +33,7 @@ export default function Home() {
   const [isDesktop, setIsDesktop] = useState(true);
   const [openService, setOpenService] = useState(0);
   const [journeyOpen, setJourneyOpen] = useState(false);
+  const [journeyPrefill, setJourneyPrefill] = useState<JourneyPrefill | null>(null);
   const [sending, setSending] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [formError, setFormError] = useState("");
@@ -64,7 +66,13 @@ export default function Home() {
     catch (error) { setFormError(error instanceof Error ? error.message : "Could not send your enquiry. Please try again."); }
     finally { setSending(false); }
   };
-  const openJourney = () => { setSubmitted(false); setFormError(""); setJourneyOpen(true); };
+  const openJourney = () => { setSubmitted(false); setFormError(""); setJourneyPrefill(null); setJourneyOpen(true); };
+  const openPrefilledJourney = (prefill: JourneyPrefill) => { setSubmitted(false); setFormError(""); setJourneyPrefill(prefill); setJourneyOpen(true); };
+  const planCalendarMonth = (destination: string, monthName: string, monthIndex: number) => {
+    const now = new Date();
+    const year = now.getFullYear() + (monthIndex <= now.getMonth() ? 1 : 0);
+    openPrefilledJourney({ journeyType: "Tour", destination: `${destination} — ${monthName} safari`, startDate: `${year}-${String(monthIndex + 1).padStart(2, "0")}-01` });
+  };
   return <main className="site-shell">
     <header className={`site-header ${menuOpen ? "header-open" : ""}`}>
       <button className="wordmark" aria-label="Transport and Tours Kenya home" onClick={() => scrollTo("top")}><span className="wordmark-mark">TTK<span /></span><span className="wordmark-copy">Transport<br />& tours kenya</span></button>
@@ -101,7 +109,7 @@ export default function Home() {
     <section id="approach" className="approach-section section-pad"><div className="section-kicker"><span>03</span><span className="kicker-line" /><span>Our standard</span></div><div className="approach-grid"><Reveal><h2>Small details.<br /><em>Big difference.</em></h2></Reveal><Reveal className="approach-copy"><p className="large-copy">We believe the best journeys feel natural because someone thought through everything before you arrived.</p><div className="proof-list">{proof.map(([num, title, body]) => <div className="proof-item" key={num}><span>{num}</span><div><h3>{title}</h3><p>{body}</p></div></div>)}</div></Reveal></div></section>
     <DestinationCarousel />
     <ExperienceScrollSequence motionAllowed={motionAllowed} />
-    <KenyaSeasonalCalendar />
+    <KenyaSeasonalCalendar onPlan={planCalendarMonth} />
     <section className="arrival-section section-pad"><div className="arrival-image"><img src="/images/jkia-arrival.webp" alt="Kenya Airways aircraft at Nairobi’s Jomo Kenyatta International Airport" loading="lazy" /><span>Arrival / Nairobi</span></div><div className="arrival-copy"><div className="section-kicker"><span>06</span><span className="kicker-line" /><span>From runway to road</span></div><Reveal><h2>Land well.<br /><em>Leave the logistics to us.</em></h2><p>At JKIA, the journey begins before the highway: a clear pickup, a little room after landing, then the road into Nairobi or onward across Kenya.</p><button className="arrow-relay text-link" onClick={openJourney}>
   Arrange an airport transfer
   <span className="arrow-primary"><ArrowRight /></span>
@@ -114,7 +122,7 @@ export default function Home() {
 </button></div></div></section>
     <TestimonialsSection />
     <SiteFooter />
-    {journeyOpen && <div className="modal-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setJourneyOpen(false); }}><section className="journey-modal" role="dialog" aria-modal="true" aria-labelledby="journey-title"><button className="modal-close" onClick={() => setJourneyOpen(false)} aria-label="Close enquiry form"><X /></button>{submitted ? <div className="form-success"><p className="eyebrow"><span className="eyebrow-dot" /> Enquiry received</p><h2 id="journey-title">We’ll be<br /><em>in touch soon.</em></h2><p>Thank you for sharing your plans. Our team will follow up with you shortly.</p><button className="text-link" onClick={() => setJourneyOpen(false)}>Close <ArrowRight /></button></div> : <><p className="eyebrow"><span className="eyebrow-dot" /> Start with a conversation</p><h2 id="journey-title">Plan your<br /><em>journey.</em></h2><form onSubmit={submitJourney} className="journey-form"><label>What are you planning?<select name="journeyType" required defaultValue=""><option value="" disabled>Select one</option><option>Transport</option><option>Tour</option><option>Transport and tour</option></select></label><label>Destination<input name="destination" placeholder="Where would you like to go?" defaultValue={new URLSearchParams(window.location.search).get("journey") || ""} required /></label><div className="form-row"><label>Travel date<input name="startDate" type="date" required /></label><label>Return date<input name="endDate" type="date" /></label></div><div className="form-row"><label>Adults<input name="adults" type="number" min="1" max="50" defaultValue="1" required /></label><label>Children<input name="children" type="number" min="0" max="50" defaultValue="0" required /></label></div><div className="form-row"><label>Your name<input name="name" autoComplete="name" required /></label><label>Email<input name="email" type="email" autoComplete="email" required /></label></div><label>Phone / WhatsApp<input name="phone" type="tel" autoComplete="tel" required /></label><label className="honeypot" aria-hidden="true">Leave this blank<input name="website" tabIndex={-1} autoComplete="off" /></label>{formError && <p className="form-error" role="alert">{formError}</p>}<button className="btn-sent-state form-submit" disabled={sending}>
+    {journeyOpen && <div className="modal-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setJourneyOpen(false); }}><section className="journey-modal" role="dialog" aria-modal="true" aria-labelledby="journey-title"><button className="modal-close" onClick={() => setJourneyOpen(false)} aria-label="Close enquiry form"><X /></button>{submitted ? <div className="form-success"><p className="eyebrow"><span className="eyebrow-dot" /> Enquiry received</p><h2 id="journey-title">We’ll be<br /><em>in touch soon.</em></h2><p>Thank you for sharing your plans. Our team will follow up with you shortly.</p><button className="text-link" onClick={() => setJourneyOpen(false)}>Close <ArrowRight /></button></div> : <><p className="eyebrow"><span className="eyebrow-dot" /> Start with a conversation</p><h2 id="journey-title">Plan your<br /><em>journey.</em></h2><form onSubmit={submitJourney} className="journey-form"><label>What are you planning?<select name="journeyType" required defaultValue={journeyPrefill?.journeyType ?? ""}><option value="" disabled>Select one</option><option>Transport</option><option>Tour</option><option>Transport and tour</option></select></label><label>Destination<input name="destination" placeholder="Where would you like to go?" defaultValue={journeyPrefill?.destination ?? new URLSearchParams(window.location.search).get("journey") ?? ""} required /></label><div className="form-row"><label>Travel date<input name="startDate" type="date" required defaultValue={journeyPrefill?.startDate ?? ""} /></label><label>Return date<input name="endDate" type="date" /></label></div><div className="form-row"><label>Adults<input name="adults" type="number" min="1" max="50" defaultValue="1" required /></label><label>Children<input name="children" type="number" min="0" max="50" defaultValue="0" required /></label></div><div className="form-row"><label>Your name<input name="name" autoComplete="name" required /></label><label>Email<input name="email" type="email" autoComplete="email" required /></label></div><label>Phone / WhatsApp<input name="phone" type="tel" autoComplete="tel" required /></label><label className="honeypot" aria-hidden="true">Leave this blank<input name="website" tabIndex={-1} autoComplete="off" /></label>{formError && <p className="form-error" role="alert">{formError}</p>}<button className="btn-sent-state form-submit" disabled={sending}>
   {sending ? "Sending…" : "Send journey enquiry"}
   <ArrowRight />
 </button><small>By submitting, you agree to be contacted about your enquiry.</small></form></>}</section></div>}
