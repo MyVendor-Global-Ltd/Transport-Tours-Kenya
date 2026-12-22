@@ -2,35 +2,33 @@
 
 import {
   ArrowRight,
-  ChevronLeft,
-  ChevronRight,
   MapPin,
   Play,
   Sun,
-  CloudRain,
   Mountain,
-  Palmtree,
-  X,
 } from "lucide-react";
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import {
   KENYA_SEASONAL_DATA,
   MONTH_NAMES,
   MONTH_SHORT,
   SEASON_LABELS,
-  REGION_COLORS,
   type RegionId,
   type PeakWindow,
   type SeasonalState,
 } from "@/data/kenyaSeasonalData";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
-
-const MONTH_COUNT = 12;
-const DAYS_PER_MONTH = 31; // simplified grid; each month cell represents the month
 
 type Season = "lush" | "golden" | "transition";
 
@@ -45,23 +43,9 @@ function seasonColor(season: Season): string {
   }
 }
 
-function seasonGradient(season: Season): string {
-  switch (season) {
-    case "lush":
-      return "linear-gradient(135deg, #52b788 0%, #1b4332 100%)";
-    case "golden":
-      return "linear-gradient(135deg, #d9a452 0%, #8d623a 100%)";
-    case "transition":
-      return "linear-gradient(135deg, #a8c68e 0%, #5a7346 100%)";
-  }
-}
-
 function PeakMarker({ peak }: { peak: PeakWindow }) {
   return (
-    <div
-      className="relative group"
-      style={{ borderColor: peak.image ? "transparent" : "currentColor" }}
-    >
+    <div className="relative group">
       <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1546519638-68e109498ee3?w=200&q=80')] bg-cover bg-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-full" />
       <div className="relative z-10 flex size-6 items-center justify-center rounded-full border-2 border-white/90 bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-all group-hover:scale-110 group-hover:ring-2 group-hover:ring-white/40">
         <MapPin className="size-3 text-white" />
@@ -76,12 +60,14 @@ function MonthCell({
   state,
   peaks,
   isMobile,
+  onPeakSelect,
 }: {
   monthIndex: number;
   region: RegionId;
   state: SeasonalState;
   peaks: PeakWindow[];
   isMobile: boolean;
+  onPeakSelect: (peak: PeakWindow) => void;
 }) {
   const [hovered, setHovered] = useState(false);
   const peak = peaks[0];
@@ -125,6 +111,7 @@ function MonthCell({
             <button
               className="flex items-center gap-1.5 text-white/90 hover:text-white transition-colors"
               onClick={event => event.stopPropagation()}
+              onMouseEnter={() => onPeakSelect(peak)}
             >
               <Play className="size-3" /> View details
             </button>
@@ -138,7 +125,10 @@ function MonthCell({
           </p>
           <button
             className="w-full py-1.5 px-3 rounded bg-white text-ink text-[0.65rem] font-semibold uppercase tracking-wider hover:bg-coral hover:text-white transition-colors"
-            onClick={event => event.stopPropagation()}
+            onClick={event => {
+              event.stopPropagation();
+              onPeakSelect(peak);
+            }}
           >
             {peak.cta}
           </button>
@@ -150,12 +140,11 @@ function MonthCell({
 
 export default function KenyaSeasonalCalendar() {
   const [regionId, setRegionId] = useState<RegionId>("maasai-mara");
-  const [mobileMonth, setMobileMonth] = useState<number | null>(null);
   const [isMobile, setIsMobile] = useState(false);
   const [selectedPeak, setSelectedPeak] = useState<PeakWindow | null>(null);
+  const hoverTimer = useRef<number | null>(null);
 
   const region = KENYA_SEASONAL_DATA.find(r => r.id === regionId);
-  const regionColor = REGION_COLORS[regionId];
 
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 800px)");
@@ -182,6 +171,7 @@ export default function KenyaSeasonalCalendar() {
         state={state}
         peaks={peaks}
         isMobile={isMobile}
+        onPeakSelect={handlePeakSelect}
       />
     );
   });
@@ -281,8 +271,19 @@ export default function KenyaSeasonalCalendar() {
                     alt={selectedPeak.imageAlt}
                     className="w-full h-full object-cover"
                     loading="lazy"
+                    onError={(e) => {
+                      const target = e.target as HTMLImageElement;
+                      target.style.display = "none";
+                    }}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-ink/20 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-ink/20 to-transparent flex items-center justify-center">
+                    <div className="text-center text-white/80">
+                      <div className="w-12 h-12 rounded-full bg-white/10 mx-auto mb-2 backdrop-blur-sm border border-white/20">
+                        <MapPin className="size-5 mx-auto" />
+                      </div>
+                      <div className="text-xs font-medium">{selectedPeak.label}</div>
+                    </div>
+                  </div>
                   <div className="absolute bottom-2 left-2 right-2 text-xs text-white/90 font-medium">
                     Photo: {selectedPeak.imageCredit}
                   </div>

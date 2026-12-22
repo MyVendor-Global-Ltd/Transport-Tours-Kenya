@@ -2,7 +2,7 @@ import { ChevronRight, X, ArrowRight } from "lucide-react";
 import { useState, useEffect, useCallback } from "react";
 import { NAV_MENU_DATA, type NavCategoryId } from "@/data/navMenuData";
 
-export default function KenyaMegaMenu({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
+export default function KenyaMegaMenu({ isOpen, onClose, onPointerLeave }: { isOpen: boolean; onClose: () => void; onPointerLeave?: () => void }) {
   const [activeCategory, setActiveCategory] = useState<NavCategoryId>("safari-packages");
   const [isPointerInside, setIsPointerInside] = useState(false);
 
@@ -31,8 +31,8 @@ export default function KenyaMegaMenu({ isOpen, onClose }: { isOpen: boolean; on
       <section
         className="fixed inset-0 z-[70] flex flex-col h-full w-full max-w-[92vw] max-h-[92vh] rounded-2xl border border-white/10 bg-white/95 text-ink shadow-2xl overflow-hidden"
         role="menu"
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
+        onMouseEnter={() => onPointerLeave?.()}
+        onMouseLeave={() => onPointerLeave?.()}
       >
         {/* Header bar */}
         <header className="flex items-center justify-between px-6 py-4 border-b border-white/20 bg-white/80 backdrop-blur-md">
