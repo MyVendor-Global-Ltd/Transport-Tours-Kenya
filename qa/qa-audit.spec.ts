@@ -125,12 +125,12 @@ test.describe("desktop (1440x900)", () => {
     await megaMenuTrigger.hover();
     await page.waitForTimeout(500);
 
-    const megaMenuPanel = page.locator("section[role='menu']");
-    const isVisible = await megaMenuPanel.isVisible();
-
-    if (!isVisible) {
-      console.log("\n[desktop] Mega menu does NOT open on hover - this is a bug");
-    }
+    const megaMenuPanel = page.locator(".mega-panel");
+    await expect(megaMenuPanel).toBeVisible();
+    const initialImage = await page.locator(".mega-photo img").getAttribute("src");
+    await page.getByRole("tab", { name: /Coastal & Beach Holidays/ }).hover();
+    await expect.poll(() => page.locator(".mega-photo img").getAttribute("src")).not.toBe(initialImage);
+    await expect(page.getByRole("link", { name: /Diani Beach/ })).toBeVisible();
   });
 });
 
@@ -170,22 +170,11 @@ test.describe("tablet (768x1024)", () => {
     await page.screenshot({ path: "screenshots/contrast-tablet.png", fullPage: true });
   });
 
-  test("mega-menu hover behavior", async ({ page }) => {
+  test("mobile navigation drawer is available at tablet width", async ({ page }) => {
     await page.goto("/", { waitUntil: "domcontentloaded", timeout: 30000 });
-    await page.waitForTimeout(2000);
-
-    const megaMenuTrigger = page.locator(".mega-menu-trigger");
-    await expect(megaMenuTrigger).toBeVisible();
-
-    await megaMenuTrigger.hover();
-    await page.waitForTimeout(500);
-
-    const megaMenuPanel = page.locator("section[role='menu']");
-    const isVisible = await megaMenuPanel.isVisible();
-
-    if (!isVisible) {
-      console.log("\n[tablet] Mega menu does NOT open on hover - this is a bug");
-    }
+    await page.getByRole("button", { name: /Open menu/ }).click();
+    await expect(page.locator(".mobile-nav")).toBeVisible();
+    await expect(page.locator(".mobile-nav").getByRole("link", { name: /Signature safaris/ })).toBeVisible();
   });
 });
 
@@ -224,6 +213,22 @@ test.describe("mobile (390x844)", () => {
 
     await page.screenshot({ path: "screenshots/contrast-mobile.png", fullPage: true });
   });
+
+  test("safari route retains all 13 itinerary disclosures and its enquiry path", async ({ page }) => {
+    await page.goto("/signature-safaris", { waitUntil: "domcontentloaded", timeout: 30000 });
+    await expect(page.locator(".itinerary-day")).toHaveCount(13);
+    await page.locator("#day-2 summary").click();
+    await expect(page.locator("#day-2")).toHaveAttribute("open", "");
+    await expect(page.getByRole("link", { name: /Ask about this itinerary/ })).toHaveAttribute("href", /journey=Magical/);
+  });
+
+  test("mobile drawer fits the viewport without horizontal overflow", async ({ page }) => {
+    await page.goto("/", { waitUntil: "domcontentloaded", timeout: 30000 });
+    await page.getByRole("button", { name: /Open menu/ }).click();
+    await expect(page.locator(".mobile-nav")).toBeVisible();
+    await expect(page.locator(".mobile-nav").getByRole("link", { name: /Signature safaris/ })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  });
 });
 
 test.describe("mobile-small (360x800)", () => {
@@ -260,5 +265,12 @@ test.describe("mobile-small (360x800)", () => {
     await checkContrast(page, "mobile-small");
 
     await page.screenshot({ path: "screenshots/contrast-mobile-small.png", fullPage: true });
+  });
+
+  test("small mobile drawer fits the viewport without horizontal overflow", async ({ page }) => {
+    await page.goto("/", { waitUntil: "domcontentloaded", timeout: 30000 });
+    await page.getByRole("button", { name: /Open menu/ }).click();
+    await expect(page.locator(".mobile-nav")).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   });
 });

@@ -25,8 +25,8 @@ const slides = [
   {
     name: "Diani Coast",
     label: "Indian Ocean · coastal Kenya",
-    image: "/images/safari-drive-poster.webp",
-    alt: "Palm-fringed sandy coast",
+    image: "/images/coast.jpg",
+    alt: "Palm-fringed sandy coast on the Kenyan coast",
     description: "Add the coast to a wider Kenya itinerary and shape the route around your dates.",
     facts: [["Journey style", "Custom"], ["Next step", "Share your dates"]],
     href: "/?journey=Diani%20Coast#enquire",

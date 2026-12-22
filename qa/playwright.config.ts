@@ -8,13 +8,12 @@ export default defineConfig({
   workers: process.env.CI ? 2 : 1,
   reporter: "html",
   use: {
-    baseURL: "http://localhost:3000",
+    baseURL: process.env.PLAYWRIGHT_BASE_URL || "http://localhost:4173",
     trace: "on-first-retry",
     screenshot: "only-on-failure",
-    launchOptions: {
-      executablePath:
-        "C:\\Users\\DAVID UZOMAH\\AppData\\Local\\ms-playwright\\chromium-1255\\chrome-win64\\chrome.exe",
-    },
+    ...(process.env.PLAYWRIGHT_EXECUTABLE_PATH
+      ? { launchOptions: { executablePath: process.env.PLAYWRIGHT_EXECUTABLE_PATH, args: ["--no-sandbox"] } }
+      : {}),
   },
   projects: [
     {

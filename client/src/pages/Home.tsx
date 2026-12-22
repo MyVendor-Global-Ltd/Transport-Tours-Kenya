@@ -1,5 +1,5 @@
 import { ArrowDownRight, ArrowRight, Menu, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import DestinationCarousel from "../components/DestinationCarousel";
 import ExperienceScrollSequence from "../components/ExperienceScrollSequence";
 import TransportServiceShowcase from "../components/TransportServiceShowcase";
@@ -8,7 +8,7 @@ import KenyaMegaMenu from "../components/KenyaMegaMenu";
 import TestimonialsSection from "../components/TestimonialsSection";
 import SiteFooter from "../components/SiteFooter";
 
-const images = { hero: "/images/safari-drive-poster.webp", safari: "/images/safari-vehicle.jpg", nairobi: "/images/jkia-arrival.webp", coast: "/images/safari-drive-poster.webp", coastPalms: "/images/safari-drive-poster.webp", night: "/images/nairobi-night.jpg" };
+const images = { hero: "/images/safari-drive-poster.webp", safari: "/images/safari-vehicle.jpg", nairobi: "/images/jkia-arrival.webp", coast: "/images/coast.jpg", coastPalms: "/images/coast.jpg", night: "/images/nairobi-night.jpg" };
 const services = [
   { number: "01", title: "Airport transfers", body: "A calm, punctual welcome from JKIA to wherever your Kenya begins.", image: images.nairobi },
   { number: "02", title: "Private drivers", body: "A trusted local driver, on call for the road, the detour, and the moment in between.", image: images.safari },
@@ -30,8 +30,6 @@ export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [megaMenuOpen, setMegaMenuOpen] = useState(false);
   const [isDesktop, setIsDesktop] = useState(true);
-  const [pointerInside, setPointerInside] = useState(false);
-  const hoverTimer = useRef<number | null>(null);
   const [openService, setOpenService] = useState(0);
   const [journeyOpen, setJourneyOpen] = useState(false);
   const [sending, setSending] = useState(false);
@@ -71,25 +69,12 @@ export default function Home() {
     <header className={`site-header ${menuOpen ? "header-open" : ""}`}>
       <button className="wordmark" aria-label="Transport and Tours Kenya home" onClick={() => scrollTo("top")}><span className="wordmark-mark">TTK<span /></span><span className="wordmark-copy">Transport<br />& tours kenya</span></button>
       <nav className="desktop-nav" aria-label="Main navigation">
-        <button
-          className="mega-menu-trigger"
-          onMouseEnter={() => {
-            if (!isDesktop) return;
-            setPointerInside(true);
-            if (hoverTimer.current) window.clearTimeout(hoverTimer.current);
-            setMegaMenuOpen(true);
-          }}
-          onMouseLeave={() => {
-            if (!isDesktop) return;
-            setPointerInside(false);
-            hoverTimer.current = window.setTimeout(() => {
-              if (!pointerInside) setMegaMenuOpen(false);
-            }, 150);
-          }}
-          onClick={() => { if (!isDesktop) setMegaMenuOpen(prev => !prev); }}
-        >
-          Explore <span className="mega-menu-hint">destinations & transport</span>
-        </button>
+        <div className="nav-dropdown explore-dropdown" onMouseEnter={() => isDesktop && setMegaMenuOpen(true)} onMouseLeave={() => isDesktop && setMegaMenuOpen(false)} onFocus={() => isDesktop && setMegaMenuOpen(true)}>
+          <button className="mega-menu-trigger" aria-haspopup="true" aria-expanded={megaMenuOpen} onClick={() => setMegaMenuOpen(prev => !prev)}>
+            Explore <span className="mega-menu-hint">destinations & transport</span>
+          </button>
+          <KenyaMegaMenu isOpen={megaMenuOpen} onClose={() => setMegaMenuOpen(false)} />
+        </div>
         <button className="square-fill" onClick={() => scrollTo("services")}>Fleet</button><button className="square-fill" onClick={() => scrollTo("approach")}>About</button><button className="square-fill" onClick={() => scrollTo("enquire")}>Contact</button>
       </nav>
       <button className="arrow-relay header-cta" onClick={openJourney}>
@@ -97,18 +82,6 @@ export default function Home() {
   <span className="arrow-primary"><ArrowRight className="arrow-up-right" /></span>
   <span className="arrow-secondary"><ArrowRight className="arrow-up-right rotate-180" /></span>
 </button>
-      {megaMenuOpen && (
-        <KenyaMegaMenu
-          isOpen={megaMenuOpen}
-          onClose={() => setMegaMenuOpen(false)}
-          onPointerLeave={() => {
-            if (!isDesktop) return;
-            hoverTimer.current = window.setTimeout(() => {
-              if (!pointerInside) setMegaMenuOpen(false);
-            }, 150);
-          }}
-        />
-      )}
       <button className="menu-button" aria-label={menuOpen ? "Close menu" : "Open menu"} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
       {menuOpen && <nav className="mobile-nav"><button onClick={() => scrollTo("services")}>Transport services</button><a href="/day-excursions">Day excursions</a><a href="/signature-safaris">Signature safaris</a><a href="/kenya-travel-guide">Kenya travel guide</a><button onClick={() => scrollTo("destinations")}>Destinations</button><button onClick={() => scrollTo("approach")}>About</button><button onClick={openJourney}>Plan your journey</button></nav>}
     </header>

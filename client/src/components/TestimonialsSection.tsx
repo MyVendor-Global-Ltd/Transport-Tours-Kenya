@@ -94,7 +94,7 @@ export default function TestimonialsSection() {
                 </div>
                 <div className="flex items-baseline gap-1 mt-0.5">
                   <span className="text-sm font-bold text-white">{TESTIMONIALS_META.rating}</span>
-                  <span className="text-[10px] text-amber-500">{stars(5).map(s => <span key={s}>{s}</span>)}</span>
+                  <span className="text-[10px] text-amber-500">{stars(5)}</span>
                   <span className="text-xs text-sand/50 font-mono">{TESTIMONIALS_META.reviewCount} reviews</span>
                 </div>
               </div>

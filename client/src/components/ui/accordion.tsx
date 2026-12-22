@@ -40,8 +40,8 @@ function AccordionTrigger({
       >
         {children}
         <span className="faq-icon shrink-0 translate-y-0.5">
-          {/** Plus when closed, Cross when open */}
-                              {open ? <XIcon className="rotate-45" /> : <PlusIcon className="rotate-0" />}
+          <PlusIcon className="faq-plus" aria-hidden="true" />
+          <XIcon className="faq-cross" aria-hidden="true" />
         </span>
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
