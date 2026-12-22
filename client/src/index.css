@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
-@import "css/microinteractions.css";
+@import "./css/microinteractions.css";
 
 :root { --paper: #f1eee7; --ink: #171816; --muted: #716f67; --coral: #ef6b4a; --forest: #193d34; --night: #111a17; --line: rgba(23,24,22,.18); --white: #f6f4ed; --mono: 'DM Mono', monospace; --body: 'Manrope', Arial, sans-serif; --display: 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif; }
 * { box-sizing: border-box; }
