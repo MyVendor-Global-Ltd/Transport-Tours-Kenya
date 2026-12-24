@@ -313,5 +313,32 @@
   "author": "Daniel Case",
   "license": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Maasai_Mara_savanna_landscape,_Kenya.jpg"
+ },
+ {
+  "name": "mara-rains",
+  "width": 1920,
+  "height": 1280,
+  "title": "Hippopotamus - Masai Mara National Reserve, Kenya (53333536507).jpg",
+  "author": "Nina R from Africa",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Hippopotamus_-_Masai_Mara_National_Reserve,_Kenya_(53333536507).jpg"
+ },
+ {
+  "name": "mara-dry",
+  "width": 1920,
+  "height": 1280,
+  "title": "Topi, Maasai Mara (46196374375).jpg",
+  "author": "Ray in Manila",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Topi,_Maasai_Mara_(46196374375).jpg"
+ },
+ {
+  "name": "amboseli-dry",
+  "width": 1920,
+  "height": 1080,
+  "title": "Acacia tree on the savannah (47940393888).jpg",
+  "author": "Kandukuru Nagarjun from Bangalore, India",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Acacia_tree_on_the_savannah_(47940393888).jpg"
  }
 ]

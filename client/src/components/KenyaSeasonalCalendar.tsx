@@ -14,12 +14,12 @@ type Props = {
 
 const REGION_IMAGES: Record<RegionId, Record<Season, string>> = {
   "maasai-mara": {
-    golden: "/images/kenya/sky.webp",
-    lush: "/images/kenya/plains.webp",
+    golden: "/images/kenya/mara-dry.webp",
+    lush: "/images/kenya/mara-rains.webp",
     transition: "/images/kenya/gamedrive.webp",
   },
   "amboseli-tsavo": {
-    golden: "/images/kenya/plains.webp",
+    golden: "/images/kenya/amboseli-dry.webp",
     lush: "/images/kenya/sky.webp",
     transition: "/images/kenya/gamedrive.webp",
   },

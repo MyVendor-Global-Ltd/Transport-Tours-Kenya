@@ -181,3 +181,8 @@ p { margin:0 0 1rem; } ul,ol { margin:0; padding:0; list-style:none; } figure { 
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
 
 @media (max-width:700px) { .hero-home .hero-media img { object-position:32% 50%; } }
+
+.samples { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1.25rem; margin-top:2rem; }
+.samples figure { margin:0; padding:1.75rem; border:1px dashed currentColor; }
+.samples blockquote { margin:0 0 1rem; font-family:"Playfair Display",serif; font-size:1.25rem; }
+.samples figcaption { font-size:.8rem; opacity:.75; }

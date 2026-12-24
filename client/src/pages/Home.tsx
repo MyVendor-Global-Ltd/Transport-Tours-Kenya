@@ -94,7 +94,28 @@ export default function Home() {
         </div>
       </section>
 
+      {__SHOW_SAMPLES__ && <SampleReviews />}
       <CtaBand />
     </>
+  );
+}
+
+// Preview-only layout: left out of the build once SITE_INDEXABLE=true. Replace with real guest reviews.
+function SampleReviews() {
+  return (
+    <section className="section sand">
+      <div className="wrap">
+      <Heading kicker="Guest reviews" title="What guests" accent="will say." />
+      <p><Draft>Sample layout: these are not real reviews</Draft></p>
+      <div className="samples">
+        {["an airport transfer", "a day excursion", "a safari"].map(topic => (
+          <figure key={topic}>
+            <blockquote>A guest’s own words about {topic} will appear here.</blockquote>
+            <figcaption>Sample review · Guest name</figcaption>
+          </figure>
+        ))}
+      </div>
+      </div>
+    </section>
   );
 }

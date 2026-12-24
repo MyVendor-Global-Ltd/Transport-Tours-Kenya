@@ -51,6 +51,8 @@ function vitePluginPublicPlatformConfig(): Plugin {
 const plugins = [vitePluginPublicPlatformConfig(), react(), tailwindcss(), jsxLocPlugin(), vitePluginLocalApi()];
 
 export default defineConfig({
+  // Sample reviews are for the preview only: an indexable (public) build drops them.
+  define: { __SHOW_SAMPLES__: JSON.stringify(process.env.SITE_INDEXABLE !== "true") },
   plugins,
   resolve: {
     alias: {
