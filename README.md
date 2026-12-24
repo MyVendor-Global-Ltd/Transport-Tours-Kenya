@@ -23,6 +23,12 @@ The Plan My Journey form posts to `/api/plan-journey`. Configure these environme
 
 Configure the secrets before accepting live enquiries; the form reports a clear configuration message if email delivery is not ready.
 
+## Public form protection
+
+The production Vercel project has an active Firewall rate-limit rule covering POST requests to both `/api/plan-journey` and `/api/subscribe`: 5 requests per client IP per 10-minute fixed window. Excess requests receive Vercel's default HTTP 429 response before reaching the serverless functions.
+
+The API also retains a small process-local limiter as a secondary best-effort check. It is not the production-wide enforcement mechanism because serverless instances do not share memory. Vercel WAF counters are shared at the edge but tracked per region, so clients distributing requests across multiple regions may exceed the configured per-region threshold. Recreate this rule when deploying the project to another Vercel project; it is managed in Vercel Firewall, not in this repository.
+
 ## Public pages
 
 - `/day-excursions` lists the six excursions and inclusions from the supplied brief.
