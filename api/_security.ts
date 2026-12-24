@@ -47,16 +47,17 @@ export function guard(req: Req, res: Res, scope: string): Record<string, unknown
   return body as Record<string, unknown>;
 }
 
-export async function sendMail(subject: string, lines: string[], replyTo: string) {
+/** Sends to the business inbox, or to `recipient` with replies going back to that inbox. */
+export async function sendMail(subject: string, lines: string[], replyTo?: string, recipient?: string) {
   const key = process.env.RESEND_API_KEY;
   const from = process.env.RESEND_FROM_EMAIL;
   if (!key || !from) return "unconfigured" as const;
-  const to = process.env.JOURNEY_ENQUIRY_TO || "hello@transporttourskenya.com";
+  const inbox = process.env.JOURNEY_ENQUIRY_TO || "hello@transporttourskenya.com";
   try {
     const mail = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from, to: [to], reply_to: replyTo, subject, text: lines.join("\n") }),
+      body: JSON.stringify({ from, to: [recipient || inbox], reply_to: replyTo || inbox, subject, text: lines.join("\n") }),
     });
     if (!mail.ok) { console.error("Email provider returned", mail.status); return "failed" as const; }
     return "sent" as const;

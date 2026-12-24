@@ -1,5 +1,16 @@
 import { guard, isEmail, sendMail, text, type Req, type Res } from "./_security.js";
 
+// Fixed wording on purpose: echoing form fields would let anyone send their own text to any address from our domain.
+const confirmation = [
+  "Thank you for your enquiry.",
+  "",
+  "We have received it and will reply to this email address. This is not yet a booking.",
+  "",
+  "If you did not fill in our form, you can ignore this message.",
+  "",
+  "Transport & Tours Kenya",
+];
+
 type Journey = { journeyType: string; destination: string; startDate: string; endDate: string; adults: number; children: number; name: string; email: string; phone: string };
 const allowedTypes = new Set(["Transport", "Tour", "Both"]);
 
@@ -24,6 +35,9 @@ export default async function handler(req: Req, res: Res) {
   const delivery = await sendMail(`Journey enquiry: ${data.destination}`, summary.split("\n"), data.email);
   if (delivery === "unconfigured") return res.status(503).json({ error: "Enquiry delivery is not configured yet. Please email hello@transporttourskenya.com directly." });
   if (delivery === "failed") return res.status(502).json({ error: "We could not send your enquiry right now. Please try again or email us directly." });
+  // The enquiry has already arrived, so a failed confirmation must not report an error to the visitor.
+  const confirmed = await sendMail("We received your enquiry", confirmation, undefined, data.email);
+  if (confirmed !== "sent") console.error("Confirmation email not sent");
   try {
     const hubspotToken = process.env.HUBSPOT_ACCESS_TOKEN;
     if (hubspotToken) {
@@ -47,5 +61,5 @@ export default async function handler(req: Req, res: Res) {
   } catch (error) {
     console.error("CRM sync failed:", error instanceof Error ? error.message : "unknown error");
   }
-  return res.status(200).json({ success: true });
+  return res.status(200).json({ success: true, confirmationSent: confirmed === "sent" });
 }
