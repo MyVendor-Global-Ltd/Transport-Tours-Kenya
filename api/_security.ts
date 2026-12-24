@@ -13,7 +13,7 @@ export const text = (value: unknown, max = 250) =>
 
 export const isEmail = (value: string) => /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;]+$/.test(value);
 
-// Best effort only: each serverless instance keeps its own counter.
+// Secondary best-effort backstop. Production enforcement is also handled by the Vercel WAF before requests reach these functions.
 const hits = new Map<string, { count: number; expires: number }>();
 function limited(key: string) {
   const now = Date.now();
