@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import handler from "../api/plan-journey";
+import handler from "./plan-journey";
 
 const token = "a".repeat(64);
 
