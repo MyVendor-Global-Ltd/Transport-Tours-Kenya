@@ -1,0 +1,175 @@
+{
+  "excursions": [
+    {
+      "slug": "nairobi-national-park",
+      "title": "Nairobi National Park",
+      "priceLabel": "PRICE FROM – USD 260",
+      "description": "The Nairobi National Park (117 sq kms) is the only wildlife park worldwide, within a city. All the Big Five except the elephant can be found on this sprawled plain of the African Savanna. Here you can find lions, giraffes, black rhinoceros, white rhinoceros, zebras, and impalas. The park also hosts over 400 species of birds and various acacia trees, including the rare Whistling Thorn Acacia.",
+      "includes": "Park entry fees, Car entry fees, Tour Guide, and Safari Landcruiser",
+      "excludes": "Lunch Cost"
+    },
+    {
+      "slug": "elephant-orphanage-giraffe-centre",
+      "title": "Elephant Orphanage & Giraffe Centre",
+      "priceLabel": "PRICE FROM – USD 200",
+      "description": "Your journey begins at David Sheldrick Wildlife Trust, where you'll witness adorable orphaned elephants being cared for and rehabilitated. Then, continue your wildlife adventure at the Giraffe Centre, where you can get up close and personal with the endangered Rothschild's giraffes and even feed them by hand.",
+      "includes": "Park entry fees, Car entry fees, Tour Guide, and Landcruiser",
+      "excludes": "Lunch Cost"
+    },
+    {
+      "slug": "nairobi-city-tour",
+      "title": "Nairobi City Tour (Half Day)",
+      "priceLabel": "PRICE VIA A NOAH VAN – USD 150",
+      "description": "Nairobi came about as a result of the building of the Uganda Railway line. It started as a supply depot in 1898 and in 1950, it was elevated to city status. Over the years the city has grown in leaps and bounds, and more modern structures are still coming up. The tour of this beautiful city includes the National Museum, (famous for Leakey prehistoric discoveries and tribal artifacts), Snake Park, the Railway Museum, the 1998 bomb blast site, the 1st President Jomo Kenyatta's mausoleum among other sites.",
+      "includes": "Attraction Fees,Tour guide fee and Van (Noah)",
+      "excludes": "Dinner"
+    },
+    {
+      "slug": "kiambethu-tea-farm",
+      "title": "Kiambethu Tea Farm in Limuru",
+      "priceLabel": "PRICE VIA A NOAH VAN – USD 180",
+      "description": "Kiambethu Tea Farm in Limuru, where you'll discover the rich heritage of Kenyan tea production and delve into the fascinating history of this renowned estate. Established in 1910 by British settler AB McDowell, Kiambethu stands as one of Kenya's oldest tea plantations.",
+      "includes": "Tea/Coffee and lunch, entry Fees and Van (Noah)",
+      "excludes": "Personal expenses"
+    },
+    {
+      "slug": "gatura-purple-tea-farm",
+      "title": "Purple Tea Farm - Gatura Gardens",
+      "priceLabel": "PRICE VIA A NOAH VAN – USD 190",
+      "description": "While at the farm, guests are taught how to pick tea, after which they pick some purple tea. This tea will then be taken back to the farm where guests will be taught how to make their very own specialty orthodox tea (this includes learning to roast it, roll it by hand, dry it then pack it for themselves to take home). After guests make their very own hand-picked and rolled purple tea, they head to the waterfall trek through a beautiful bamboo forest finishing off with a refreshing dip at the waterfall by the farm.",
+      "includes": "Tea, Nature Trail, Three Course Buffet Meal, entry Fees, and Van (Noah)vehicle",
+      "excludes": "Personal expenses"
+    },
+    {
+      "slug": "browns-food",
+      "title": "Browns Food",
+      "priceLabel": "PRICE VIA A NOAH VAN – USD 160",
+      "description": "Browns Cheese tasting is a unique experience for foodies and lovers of artisan and organic cheeses. Start the day with a tour of the organic farm as you are welcomed with drinks and canapes. As the day progresses the guests are taken through a cheesemaking demonstration by the host. This is followed by a tour of the production facility, with the highlight being a visit to one of the cheese caves, and seeing thousands of cheese maturing using traditional methods. After the tour, sit down for a cheese tasting and a three-course meal, and explore the garden and animals, and even milk a cow before dessert.",
+      "includes": "Entry Fees, Lunch and Van (Noah)",
+      "excludes": "Personal expenses"
+    }
+  ],
+  "mara": {
+    "description": "Explore the safari adventure of a lifetime in the Maasai Mara, a wildlife sanctuary that epitomizes the raw beauty of Africa. With endless savannahs stretching as far as the eye can see, this iconic Kenyan reserve teems with the \"Big Five\" and a plethora of other captivating creatures in their natural habitat. The annual Great Migration, where millions of wildebeest and zebras traverse these plains, is a spectacle that defies description. Our Maasai Mara tour package invites you to witness this awe-inspiring phenomenon, guided by experienced rangers and luxurious accommodations, ensuring that every moment in this untamed wilderness is a memory to cherish forever.",
+    "includes": [
+      "3 Nights & 4 Days Accommodation at AndBeyond Kichwa Tembo",
+      "All meals, soft drinks, house wines, local brand spirit and beers.",
+      "Park Entry Fees",
+      "Refreshments on game drives,",
+      "Two safari activities per day",
+      "Emergency medical evacuation insurance from Kichwa Tembo",
+      "Laundry services",
+      "Return flights to Mara Kichwa Tembo",
+      "Transfers to and from Wilson Airport",
+      "Transfers to and from the lodge airstrip"
+    ]
+  },
+  "magical": {
+    "days": [
+      {
+        "title": "Arrival in Nairobi",
+        "text": [
+          "Your journey begins with a warm welcome upon arrival at Jomo Kenyatta International Airport (JKIA). Our friendly representative will be on hand to meet and assist you, ensuring a smooth transition from the airport to your hotel. Once checked in, take time to relax and unwind after your flight. This first evening is at leisure, allowing you to rest and recharge as you prepare to embark on a thrilling safari adventure across Kenya’s most iconic landscapes"
+        ]
+      },
+      {
+        "title": "Welcome Brunch, Business Opportunities & Dinner at Hero Restaurant",
+        "text": [
+          "The day begins with a formal welcome breakfast at Trademark Hotel, providing an opportunity for introductions. Following breakfast, we will assist participants with setting up their M-Pesa accounts for convenient transactions throughout the tour. At noon, we will proceed to Windsor Golf & Country Club for a business meeting focused on exploring the various business opportunities available in Kenya. After a productive session, we will return to Trademark Hotel for a brief period of rest before concluding the day with a refined dining experience at Hero Restaurant, renowned for its excellent cuisine and atmosphere. The evening will end with an overnight stay at Trademark Hotel."
+        ]
+      },
+      {
+        "title": "Nairobi National Park, Elephant Orphanage, Giraffe Centre & City Tour",
+        "text": [
+          "You will begin the day with a visit to Nairobi National Park, the only park located within a city, where you’ll experience the unique sight of wildlife against the backdrop of Nairobi’s skyline. Next, we will visit the David Sheldrick Elephant Orphanage, where you’ll have the opportunity to learn about and interact with orphaned elephants. Following this, we’ll head to the Giraffe Centre to meet the endangered Rothschild giraffes and feed them in this serene environment. Afterward, we’ll enjoy a delightful lunch at Talisman, a highly recommended restaurant known for its excellent menu and ambiance. In the afternoon, we’ll embark on a brief city tour of Nairobi, exploring key landmarks before visiting the National Museum to discover Kenya’s rich history and culture. The day will end with a fantastic seafood dinner at Mawimbi Seafood & Cafe, where you can savor the freshest ocean delicacies."
+        ]
+      },
+      {
+        "title": "Ol Pejeta Conservancy Experience and Transfer to Fairmont Mount Kenya Safari Club",
+        "text": [
+          "On Day 4, we will depart early in the morning for Ol Pejeta Conservancy, a renowned wildlife sanctuary famous for being home to the last two remaining northern white rhinos in the world. Here, you will have a memorable experience learning about conservation efforts and witnessing a variety of wildlife. We will then enjoy a leisurely lunch at Serena Sweetwaters, a charming restaurant set within the conservancy. In the afternoon, we will",
+          "proceed to the iconic Fairmont Mount Kenya Safari Club, nestled at the foothills of Mount Kenya, where you will enjoy dinner and a relaxing overnight stay in this historic and luxurious setting."
+        ]
+      },
+      {
+        "title": "Leisure at Fairmont and Visit to Mount Kenya Wildlife Conservancy",
+        "text": [
+          "Day 5 begins with a hearty breakfast at Fairmont Mount Kenya Safari Club, followed by a relaxed morning at leisure to enjoy the hotel’s beautiful surroundings and amenities. Later in the morning, we will visit the nearby Mount Kenya Wildlife Conservancy, a sanctuary dedicated to protecting endangered species and supporting wildlife rehabilitation efforts. After the visit, we will return to Fairmont for a delightful lunch. The rest of the afternoon is at leisure, before gathering once again for dinner and an overnight stay at the Fairmont Mount Kenya Safari Club."
+        ]
+      },
+      {
+        "title": "Journey to Lake Nakuru and Evening Game Drive",
+        "text": [
+          "On Day 6, we will depart after breakfast for Lake Nakuru National Park, renowned for its stunning landscapes and diverse wildlife, including rhinos, lions, and flocks of flamingos. We will arrive in time for lunch at Sarova Lion Hill Game Lodge, a beautiful lodge overlooking the lake. The afternoon will be at leisure, allowing time to relax and enjoy the lodge’s facilities before setting off on an evening game drive through the park. After the safari, we will return to the lodge for a delightful dinner and an overnight stay."
+        ]
+      },
+      {
+        "title": "Journey to Maasai Mara and Evening Safari Adventure",
+        "text": [
+          "We will depart for the world-famous Maasai Mara National Reserve, known for its breathtaking landscapes and abundant wildlife. We will arrive at Sarova Mara Game Camp in time for a delicious lunch, followed by an afternoon at leisure to relax and enjoy the serene surroundings. Later in the day, we will head out for an evening game drive, offering a chance to witness the Mara’s wildlife as the sun sets over the savannah. After the drive, we will return to the camp for dinner and an overnight stay."
+        ]
+      },
+      {
+        "title": "Full-Day Game Drive and Maasai Village Visit",
+        "text": [
+          "Begin with an early breakfast at Sarova Mara Game Camp before heading out for a full-day game drive across the expansive Maasai Mara. Guests will enjoy a picnic lunch in the wild, surrounded by the spectacular landscapes and rich wildlife of the reserve. During the course of the day, we will also visit an authentic Maasai village, where you will have the opportunity to interact with the Maasai community, learn about their traditions, culture, and way of life. After an enriching and adventurous day, we will return to the camp for dinner and an overnight stay."
+        ]
+      },
+      {
+        "title": "Transfer to the Kenyan Coast – Medina Palms, Watamu",
+        "text": [
+          "We will have an early breakfast at Sarova Mara Game Camp before driving back to Nairobi for your scheduled flight to Malindi. Upon arrival at Malindi Airport, a private transfer will be waiting to take you to the luxurious Medina Palms in Watamu. After check-in, you will have time to unwind and enjoy the stunning coastal atmosphere before gathering for a relaxed dinner at the hotel. The evening will conclude with an overnight stay at Medina Palms."
+        ]
+      },
+      {
+        "title": "Leisure Day at Medina Palms and Dinner at Papa Remo",
+        "text": [
+          "Day 10 will be a day at leisure, allowing you to relax and enjoy the beautiful surroundings of Medina Palms. You can spend the day lounging by the pool, exploring the beach, or indulging in the hotel’s spa and activities at your own pace. Lunch will be served at Medina Palms, offering a selection of fresh coastal flavors. In the evening, we will head out for a special dinner at Papa Remo Beach Restaurant, a charming beachfront spot known for its vibrant ambiance and delicious cuisine. After dinner, we will return to Medina Palms for an overnight stay."
+        ]
+      },
+      {
+        "title": "Dhow Experience and Sunset Dinner at Licht Haus",
+        "text": [
+          "On Day 11, you will enjoy a memorable half-day dhow ride, sailing along the beautiful Watamu coastline and soaking in the stunning ocean views. After a relaxing afternoon at leisure, we will head out for a special dinner at Licht Haus, a highly recommended restaurant where you can savor exquisite dishes while watching a breathtaking sunset. After dinner, we will return to Medina Palms for an overnight stay."
+        ]
+      },
+      {
+        "title": "Coastal Farewell, Return to Nairobi, and Evening Visit",
+        "text": [
+          "On Day 12, enjoy a relaxed morning at leisure at Medina Palms, followed by an early lunch. After checking out, we will transfer to Malindi Airport, with a brief city tour of Malindi along the way to take in the vibrant coastal culture and sights. Upon arrival in Nairobi, you will be transferred to Trademark Hotel for check-in. In the evening, there will be a visit to Troy’s place at Skynest Residences, after which you will return to Trademark Hotel for your overnight stay."
+        ]
+      },
+      {
+        "title": "Souvenir Shopping, Farewell Lunch, and Departure",
+        "text": [
+          "On Day 13, enjoy a hearty breakfast at Trademark Hotel before checking out at 10 AM. We will then head out for some souvenir shopping, giving you the chance to pick up unique items to remember your trip by. Following the shopping, we’ll enjoy a farewell lunch at Cultiva Farm, known for its fresh, locally sourced dishes in a beautiful setting. After lunch, we will transfer you to the airport for your departure flight, marking the end of a memorable journey."
+        ]
+      }
+    ],
+    "includes": [
+      "4 Nights' accommodation at Trademark Hotel",
+      "2 Nights' accommodation at Fairmont Safari Club on Full Board",
+      "1 night accommodation at Lake Naivasha Sopa Lodge on Full Board",
+      "2 Nights' accommodation at Sarova Mara Game Camp on Full Board",
+      "3 Nights' accommodation at Medina Palms Watamu",
+      " Transport in a Safari Land Cruiser for the Safari to Nairobi National Park, Fairmont, Lake Nakuru National Park, and Masai Mara National Reserve.",
+      "One way flight ticket from Masai Mara to Nairobi",
+      "Game drives with a professional Tour Guide",
+      " Nairobi National Park, David Sheldrick, Giraffe Centre, National Museum entry fees",
+      "Ol Pejeta Conservancy entry fees",
+      "Nakuru National Park entry fees",
+      "Masai Mara National Reserve entry fees",
+      "Watamu Marine Park entry fees",
+      "Dhow fees",
+      "All transport as per the itinerary including to the recommended restaurants",
+      "All local flights as per the itinerary",
+      "Return Airport transfer from Nairobi accommodation to JKIA"
+    ],
+    "excludes": [
+      "Gratuities",
+      "Lunch and dinners at the recommended restaurants",
+      "Anything of a personal nature, any payable extra services",
+      "All statutory increases beyond our control"
+    ]
+  }
+}

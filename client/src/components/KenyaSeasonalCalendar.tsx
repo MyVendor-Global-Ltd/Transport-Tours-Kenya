@@ -14,24 +14,24 @@ type Props = {
 
 const REGION_IMAGES: Record<RegionId, Record<Season, string>> = {
   "maasai-mara": {
-    golden: "/images/safari-sunset.jpg",
-    lush: "/images/safari-drive-poster.webp",
-    transition: "/images/safari-vehicle.jpg",
+    golden: "/images/kenya/sky.webp",
+    lush: "/images/kenya/plains.webp",
+    transition: "/images/kenya/gamedrive.webp",
   },
   "amboseli-tsavo": {
-    golden: "/images/safari-drive-poster.webp",
-    lush: "/images/safari-sunset.jpg",
-    transition: "/images/safari-vehicle.jpg",
+    golden: "/images/kenya/plains.webp",
+    lush: "/images/kenya/sky.webp",
+    transition: "/images/kenya/gamedrive.webp",
   },
   "kenyan-coast": {
-    golden: "/images/coast.jpg",
-    lush: "/images/coast-palms.jpg",
-    transition: "/images/coast.jpg",
+    golden: "/images/kenya/coast.webp",
+    lush: "/images/kenya/palms.webp",
+    transition: "/images/kenya/coast.webp",
   },
   "mount-kenya": {
-    golden: "/images/kenyan-farm.webp",
-    lush: "/images/tea-harvest.webp",
-    transition: "/images/kenyan-farm.webp",
+    golden: "/images/kenya/tealand.webp",
+    lush: "/images/kenya/teafarm.webp",
+    transition: "/images/kenya/tealand.webp",
   },
 };
 
@@ -57,7 +57,7 @@ export default function KenyaSeasonalCalendar({ onPlan }: Props) {
   return (
     <section id="kenya-seasonal-calendar" className="seasonal-calendar section-pad" aria-labelledby="calendar-title">
       <header className="calendar-heading">
-        <div className="section-kicker light"><span>07</span><span className="kicker-line" /><span>Best time to travel</span></div>
+        <div className="section-kicker light"><span>Best time to travel</span></div>
         <h2 id="calendar-title">When the bush <em>shows off.</em></h2>
         <p>A month-by-month guide to Kenya’s wildlife calendar. Choose a safari region, then explore the season as it changes.</p>
       </header>
@@ -89,7 +89,7 @@ export default function KenyaSeasonalCalendar({ onPlan }: Props) {
               Plan this month <ArrowRight aria-hidden="true" />
             </button>
           </div>
-          <span className="calendar-image-credit">Kenya, in season · TTK image library</span>
+          <span className="calendar-image-credit">Illustrative photograph</span>
         </article>
 
         <div className="calendar-months" role="group" aria-label={`${region.name} month-by-month calendar`}>

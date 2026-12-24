@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /api/
-
-Sitemap: https://transport-tours-kenya.vercel.app/sitemap.xml
