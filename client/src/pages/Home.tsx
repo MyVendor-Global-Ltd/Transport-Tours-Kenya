@@ -1,130 +1,121 @@
-import { ArrowDownRight, ArrowRight, Menu, X } from "lucide-react";
-import { useEffect, useState } from "react";
-import DestinationCarousel from "../components/DestinationCarousel";
-import ExperienceScrollSequence from "../components/ExperienceScrollSequence";
-import TransportServiceShowcase from "../components/TransportServiceShowcase";
-import KenyaSeasonalCalendar from "../components/KenyaSeasonalCalendar";
-import KenyaMegaMenu from "../components/KenyaMegaMenu";
-import TestimonialsSection from "../components/TestimonialsSection";
-import SiteFooter from "../components/SiteFooter";
+import { Check } from "lucide-react";
+import { Button, Card, CtaBand, Draft, Heading, Hero, Photo, planHref } from "../components/ui-kit";
+import { destinations, excursions, fleet, safaris, services } from "../content/site";
 
-const images = { hero: "/images/safari-drive-poster.webp", safari: "/images/safari-vehicle.jpg", nairobi: "/images/jkia-arrival.webp", coast: "/images/coast.jpg", coastPalms: "/images/coast.jpg", night: "/images/nairobi-night.jpg" };
-const services = [
-  { number: "01", title: "Airport transfers", body: "A calm, punctual welcome from JKIA to wherever your Kenya begins.", image: images.nairobi },
-  { number: "02", title: "Private drivers", body: "A trusted local driver, on call for the road, the detour, and the moment in between.", image: images.safari },
-  { number: "03", title: "Safari logistics", body: "Seamless movement between city, camp, conservancy, and coast.", image: images.coast },
-  { number: "04", title: "Groups & corporate", body: "Thoughtful fleet coordination for teams, families, and full itineraries.", image: images.night },
+const reasons = [
+  ["One enquiry", "Ask for transport, a tour, or both in the same form."],
+  ["Clear packages", "Sample prices are shown with what is included and excluded."],
+  ["Your own route", "Start from a listed journey or ask for a custom one."],
 ];
-const proof = [["01", "One point of contact", "From first pickup to final drop-off, your movement stays clear."], ["02", "Local intelligence", "Routes, timing, and small details shaped by people who know Kenya."], ["03", "Room to breathe", "Comfort-first vehicles and a pace that leaves space for the experience."]];
-const excursions = [
-  ["Nairobi National Park", "From USD 260", "Spot lions, giraffes, rhinos, zebras and more on a savannah just beyond the city. Includes park and vehicle entry, guide and safari Landcruiser; lunch excluded."],
-  ["Elephant Orphanage & Giraffe Centre", "From USD 200", "Meet rescued elephant calves at the David Sheldrick Wildlife Trust, then get close to Rothschild’s giraffes. Includes entry fees, guide and Landcruiser; lunch excluded."],
-  ["Nairobi City Tour · Half Day", "USD 150 via Noah van", "Explore Nairobi’s National Museum, Snake Park, Railway Museum and historic landmarks. Includes attraction and guide fees; dinner excluded."],
-  ["Kiambethu Tea Farm", "USD 180 via Noah van", "Discover the heritage of one of Kenya’s oldest tea estates, established in 1910. Includes tea, coffee, lunch, entry and transport; personal expenses excluded."],
-  ["Gatura Gardens Purple Tea Farm", "USD 190 via Noah van", "Pick and make purple tea by hand, walk a bamboo forest trail and finish at a waterfall. Includes tea, nature trail, buffet meal, entry and transport; personal expenses excluded."],
-  ["Brown’s Food & Cheese Farm", "USD 160 via Noah van", "Tour an organic farm, see artisan cheese-making and enjoy a tasting and three-course meal. Includes entry, lunch and transport; personal expenses excluded."],
-];
-function Reveal({ children, className = "" }: { children: React.ReactNode; className?: string }) { return <div className={`reveal ${className}`}>{children}</div>; }
-type JourneyPrefill = { journeyType: string; destination: string; startDate: string };
 
 export default function Home() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [megaMenuOpen, setMegaMenuOpen] = useState(false);
-  const [isDesktop, setIsDesktop] = useState(true);
-  const [openService, setOpenService] = useState(0);
-  const [journeyOpen, setJourneyOpen] = useState(false);
-  const [journeyPrefill, setJourneyPrefill] = useState<JourneyPrefill | null>(null);
-  const [sending, setSending] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
-  const [formError, setFormError] = useState("");
-  const [motionAllowed, setMotionAllowed] = useState(true);
-  useEffect(() => {
-    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const updateMotion = () => setMotionAllowed(!motionPreference.matches);
-    updateMotion();
-    motionPreference.addEventListener("change", updateMotion);
-    if (new URLSearchParams(window.location.search).get("journey")) setJourneyOpen(true);
-    const items = document.querySelectorAll<HTMLElement>(".reveal");
-    if (!("IntersectionObserver" in window)) { items.forEach(item => item.classList.add("is-visible")); return; }
-    const observer = new IntersectionObserver(entries => entries.forEach(entry => entry.target.classList.toggle("is-visible", entry.isIntersecting)), { threshold: 0.12 });
-    items.forEach(item => observer.observe(item));
-    return () => { observer.disconnect(); motionPreference.removeEventListener("change", updateMotion); };
-  }, []);
-  useEffect(() => {
-    const mq = window.matchMedia("(min-width: 801px)");
-    setIsDesktop(mq.matches);
-    const handler = () => setIsDesktop(mq.matches);
-    mq.addEventListener("change", handler);
-    return () => mq.removeEventListener("change", handler);
-  }, []);
-  useEffect(() => { if (!journeyOpen) return; const esc = (event: KeyboardEvent) => { if (event.key === "Escape") setJourneyOpen(false); }; window.addEventListener("keydown", esc); return () => window.removeEventListener("keydown", esc); }, [journeyOpen]);
-  const scrollTo = (id: string) => { document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }); setMenuOpen(false); };
-  const submitJourney = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault(); setSending(true); setFormError("");
-    const data = Object.fromEntries(new FormData(event.currentTarget).entries());
-    try { const response = await fetch("/api/plan-journey", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) }); const result = await response.json(); if (!response.ok) throw new Error(result.error || "Could not send your enquiry. Please try again."); setSubmitted(true); }
-    catch (error) { setFormError(error instanceof Error ? error.message : "Could not send your enquiry. Please try again."); }
-    finally { setSending(false); }
-  };
-  const openJourney = () => { setSubmitted(false); setFormError(""); setJourneyPrefill(null); setJourneyOpen(true); };
-  const openPrefilledJourney = (prefill: JourneyPrefill) => { setSubmitted(false); setFormError(""); setJourneyPrefill(prefill); setJourneyOpen(true); };
-  const planCalendarMonth = (destination: string, monthName: string, monthIndex: number) => {
-    const now = new Date();
-    const year = now.getFullYear() + (monthIndex <= now.getMonth() ? 1 : 0);
-    openPrefilledJourney({ journeyType: "Tour", destination: `${destination} — ${monthName} safari`, startDate: `${year}-${String(monthIndex + 1).padStart(2, "0")}-01` });
-  };
-  return <main className="site-shell">
-    <header className={`site-header ${menuOpen ? "header-open" : ""}`}>
-      <button className="wordmark" aria-label="Transport and Tours Kenya home" onClick={() => scrollTo("top")}><span className="wordmark-mark">TTK<span /></span><span className="wordmark-copy">Transport<br />& tours kenya</span></button>
-      <nav className="desktop-nav" aria-label="Main navigation">
-        <div className="nav-dropdown explore-dropdown" onMouseEnter={() => isDesktop && setMegaMenuOpen(true)} onMouseLeave={() => isDesktop && setMegaMenuOpen(false)} onFocus={() => isDesktop && setMegaMenuOpen(true)}>
-          <button className="mega-menu-trigger" aria-haspopup="true" aria-expanded={megaMenuOpen} onClick={() => setMegaMenuOpen(prev => !prev)}>
-            Explore <span className="mega-menu-hint">destinations & transport</span>
-          </button>
-          <KenyaMegaMenu isOpen={megaMenuOpen} onClose={() => setMegaMenuOpen(false)} />
+  return (
+    <>
+      <Hero size="home" image="hero" alt="A safari Land Cruiser stops near a lion in tall golden grass, Maasai Mara" kicker="Transport & tours in Kenya" title="Go further." accent="We’ll handle the road.">
+        <p>Safaris, day excursions and private transport, planned around your dates.</p>
+        <div className="actions"><Button href={planHref()}>Plan My Journey</Button><Button href="/safaris" variant="ghost">See the safaris</Button></div>
+      </Hero>
+
+      <section className="section welcome">
+        <div className="wrap split">
+          <Heading kicker="Karibu · Welcome" title="Kenya, from the airport road" accent="to the open plains."><p>Tell us where you want to be. <Draft /></p></Heading>
+          <figure className="tall" data-reveal><Photo name="acacia" alt="A lone acacia on the Maasai Mara plains" sizes="(max-width: 900px) 100vw, 50vw" /></figure>
         </div>
-        <button className="square-fill" onClick={() => scrollTo("services")}>Fleet</button><button className="square-fill" onClick={() => scrollTo("approach")}>About</button><button className="square-fill" onClick={() => scrollTo("enquire")}>Contact</button>
-      </nav>
-      <button className="arrow-relay header-cta" onClick={openJourney}>
-  Plan your journey
-  <span className="arrow-primary"><ArrowRight className="arrow-up-right" /></span>
-  <span className="arrow-secondary"><ArrowRight className="arrow-up-right rotate-180" /></span>
-</button>
-      <button className="menu-button" aria-label={menuOpen ? "Close menu" : "Open menu"} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
-      {menuOpen && <nav className="mobile-nav"><button onClick={() => scrollTo("services")}>Transport services</button><a href="/day-excursions">Day excursions</a><a href="/signature-safaris">Signature safaris</a><a href="/kenya-travel-guide">Kenya travel guide</a><button onClick={() => scrollTo("destinations")}>Destinations</button><button onClick={() => scrollTo("approach")}>About</button><button onClick={openJourney}>Plan your journey</button></nav>}
-    </header>
-    <section id="top" className="hero" aria-labelledby="hero-title"><video className="hero-image hero-video" aria-hidden="true" autoPlay={motionAllowed} muted loop playsInline preload="metadata" poster={images.hero}><source src="/video/safari-drive.mp4" type="video/mp4" /></video><div className="hero-overlay" /><div className="hero-content"><p className="eyebrow light"><span className="eyebrow-dot" /> Kenya / movement, considered</p>    <h1 id="hero-title" className="letter-roll">
-      Go further.<br />
-      <em>We'll handle the road.</em>
-    </h1><div className="hero-bottom"><p>Private transport and quietly exceptional tours, designed around the way you want to see Kenya.</p><button className="arrow-relay round-arrow" onClick={() => scrollTo("intro")} aria-label="Explore the site">
-  <ArrowDownRight className="arrow-primary" />
-  <ArrowDownRight className="arrow-secondary rotate-180" />
-</button></div></div><div className="hero-index"><span>01</span><span className="index-line" /><span>05</span></div></section>
-    <section id="intro" className="intro section-pad"><div className="section-kicker"><span>01</span><span className="kicker-line" /><span>Built for the journey</span></div><div className="intro-grid"><Reveal><h2 className="letter-roll">Kenya is<br /><em>better in motion.</em></h2></Reveal><Reveal className="intro-copy"><p>There is a version of travel that feels like logistics. And there is the version where every transfer becomes part of the story.</p><p>We make the space between places feel effortless, with dependable people, considered vehicles, and a route that leaves room for the unexpected.</p><button className="arrow-relay text-link" onClick={() => scrollTo("approach")}>
-  Why we move differently
-  <span className="arrow-primary"><ArrowRight /></span>
-  <span className="arrow-secondary"><ArrowRight className="rotate-180" /></span>
-</button></Reveal></div></section>
-    <TransportServiceShowcase services={services} activeIndex={openService} onSelect={setOpenService} onPlan={openJourney} />
-    <section id="approach" className="approach-section section-pad"><div className="section-kicker"><span>03</span><span className="kicker-line" /><span>Our standard</span></div><div className="approach-grid"><Reveal><h2>Small details.<br /><em>Big difference.</em></h2></Reveal><Reveal className="approach-copy"><p className="large-copy">We believe the best journeys feel natural because someone thought through everything before you arrived.</p><div className="proof-list">{proof.map(([num, title, body]) => <div className="proof-item" key={num}><span>{num}</span><div><h3>{title}</h3><p>{body}</p></div></div>)}</div></Reveal></div></section>
-    <DestinationCarousel />
-    <ExperienceScrollSequence motionAllowed={motionAllowed} />
-    <KenyaSeasonalCalendar onPlan={planCalendarMonth} />
-    <section className="arrival-section section-pad"><div className="arrival-image"><img src="/images/jkia-arrival.webp" alt="Kenya Airways aircraft at Nairobi’s Jomo Kenyatta International Airport" loading="lazy" /><span>Arrival / Nairobi</span></div><div className="arrival-copy"><div className="section-kicker"><span>06</span><span className="kicker-line" /><span>From runway to road</span></div><Reveal><h2>Land well.<br /><em>Leave the logistics to us.</em></h2><p>At JKIA, the journey begins before the highway: a clear pickup, a little room after landing, then the road into Nairobi or onward across Kenya.</p><button className="arrow-relay text-link" onClick={openJourney}>
-  Arrange an airport transfer
-  <span className="arrow-primary"><ArrowRight /></span>
-  <span className="arrow-secondary"><ArrowRight className="rotate-180" /></span>
-</button><small>Aircraft shown for context; no airline affiliation implied. Photo: Zak H / Pexels.</small></Reveal></div></section>
-    <section id="enquire" className="enquire-section"><div className="enquire-inner section-pad"><p className="eyebrow"><span className="eyebrow-dot" /> Start with a conversation</p><Reveal><h2>Where does<br /><em>Kenya start for you?</em></h2></Reveal><div className="enquire-bottom"><p>Share a few details and we’ll shape the right way to move, stay, and see more.</p><button className="arrow-relay big-link" onClick={openJourney}>
-  Plan my journey
-  <span className="arrow-primary"><ArrowRight className="arrow-up-right" /></span>
-  <span className="arrow-secondary"><ArrowRight className="arrow-up-right rotate-180" /></span>
-</button></div></div></section>
-    <TestimonialsSection />
-    <SiteFooter />
-    {journeyOpen && <div className="modal-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setJourneyOpen(false); }}><section className="journey-modal" role="dialog" aria-modal="true" aria-labelledby="journey-title"><button className="modal-close" onClick={() => setJourneyOpen(false)} aria-label="Close enquiry form"><X /></button>{submitted ? <div className="form-success"><p className="eyebrow"><span className="eyebrow-dot" /> Enquiry received</p><h2 id="journey-title">We’ll be<br /><em>in touch soon.</em></h2><p>Thank you for sharing your plans. Our team will follow up with you shortly.</p><button className="text-link" onClick={() => setJourneyOpen(false)}>Close <ArrowRight /></button></div> : <><p className="eyebrow"><span className="eyebrow-dot" /> Start with a conversation</p><h2 id="journey-title">Plan your<br /><em>journey.</em></h2><form onSubmit={submitJourney} className="journey-form"><label>What are you planning?<select name="journeyType" required defaultValue={journeyPrefill?.journeyType ?? ""}><option value="" disabled>Select one</option><option>Transport</option><option>Tour</option><option>Transport and tour</option></select></label><label>Destination<input name="destination" placeholder="Where would you like to go?" defaultValue={journeyPrefill?.destination ?? new URLSearchParams(window.location.search).get("journey") ?? ""} required /></label><div className="form-row"><label>Travel date<input name="startDate" type="date" required defaultValue={journeyPrefill?.startDate ?? ""} /></label><label>Return date<input name="endDate" type="date" /></label></div><div className="form-row"><label>Adults<input name="adults" type="number" min="1" max="50" defaultValue="1" required /></label><label>Children<input name="children" type="number" min="0" max="50" defaultValue="0" required /></label></div><div className="form-row"><label>Your name<input name="name" autoComplete="name" required /></label><label>Email<input name="email" type="email" autoComplete="email" required /></label></div><label>Phone / WhatsApp<input name="phone" type="tel" autoComplete="tel" required /></label><label className="honeypot" aria-hidden="true">Leave this blank<input name="website" tabIndex={-1} autoComplete="off" /></label>{formError && <p className="form-error" role="alert">{formError}</p>}<button className="btn-sent-state form-submit" disabled={sending}>
-  {sending ? "Sending…" : "Send journey enquiry"}
-  <ArrowRight />
-</button><small>By submitting, you agree to be contacted about your enquiry.</small></form></>}</section></div>}
-  </main>;
+      </section>
+
+      <section className="section sand">
+        <div className="wrap split split-flip">
+          <figure className="wide" data-reveal><Photo name="cruiser" alt="A green safari Land Cruiser on the road in Kenya" sizes="(max-width: 900px) 100vw, 50vw" /></figure>
+          <Heading kicker="Who we are" title="Drivers, vehicles" accent="and journeys.">
+            <p>This space is reserved for the company’s own story: who you are, where you are based and how you work. <Draft>To be written by the client</Draft></p>
+            <Button href="/about" variant="link">About us</Button>
+          </Heading>
+        </div>
+      </section>
+
+      <section className="section dark">
+        <div className="wrap">
+          <Heading kicker="Why choose us" title="Made to be" accent="simple to plan."><p><Draft>Draft points, to be confirmed</Draft></p></Heading>
+          <ol className="reasons">{reasons.map(([title, text]) => <li key={title} data-reveal><Check aria-hidden="true" /><h3>{title}</h3><p>{text}</p></li>)}</ol>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap">
+          <Heading kicker="Where we take you" title="Five landscapes," accent="one country." />
+          <div className="mosaic">{destinations.slice(0, 5).map(d => (
+            <a key={d.slug} className="tile" href={`/destinations/${d.slug}`} data-reveal>
+              <Photo name={d.image} sizes="(max-width: 800px) 100vw, 50vw" />
+              <span><small>{d.region}</small><strong>{d.name}</strong></span>
+            </a>
+          ))}</div>
+          <Button href="/destinations" variant="link">All destinations</Button>
+        </div>
+      </section>
+
+      <section className="section sand">
+        <div className="wrap">
+          <Heading kicker="Day excursions" title="Out in the morning," accent="back by evening." />
+          <div className="rail">{excursions.map(e => <Card key={e.slug} href={`/day-excursions/${e.slug}`} image={e.image} eyebrow={e.price} title={e.title} />)}</div>
+          <Button href="/day-excursions" variant="link">All day excursions</Button>
+        </div>
+      </section>
+
+      <section className="section dark">
+        <div className="wrap">
+          <Heading kicker="Signature safaris" title="Longer days," accent="wider country." />
+          {safaris.map(s => (
+            <article className="feature" key={s.slug} data-reveal>
+              <a href={`/safaris/${s.slug}`} className="feature-media" tabIndex={-1} aria-hidden="true"><Photo name={s.image} sizes="(max-width: 900px) 100vw, 60vw" /></a>
+              <div>
+                <p className="kicker">{s.duration} · {s.validity}</p>
+                <h3>{s.title}</h3>
+                <p className="price">{s.price}</p>
+                <Button href={`/safaris/${s.slug}`} variant="ghost">Read the itinerary</Button>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap split">
+          <Heading kicker="Transport services" title="The road," accent="taken care of."><Button href="/transport" variant="link">All transport services</Button></Heading>
+          <ul className="index-list">{services.map((s, i) => (
+            <li key={s.slug} data-reveal><a href={`/transport/${s.slug}`}><i>0{i + 1}</i><span>{s.title}</span><Photo name={s.image} sizes="160px" /></a></li>
+          ))}</ul>
+        </div>
+      </section>
+
+      <section className="section sand">
+        <div className="wrap">
+          <Heading kicker="Fleet highlight" title="Built for" accent="Kenyan roads." />
+          <div className="duo">{fleet.map(v => <Card key={v.name} href="/fleet" image={v.image} title={v.name} meta="See the fleet">{v.use}</Card>)}</div>
+        </div>
+      </section>
+
+      {__SHOW_SAMPLES__ && <SampleReviews />}
+      <CtaBand />
+    </>
+  );
+}
+
+// Preview-only layout: left out of the build once SITE_INDEXABLE=true. Replace with real guest reviews.
+function SampleReviews() {
+  return (
+    <section className="section sand">
+      <div className="wrap">
+      <Heading kicker="Guest reviews" title="What guests" accent="will say." />
+      <p><Draft>Sample layout: these are not real reviews</Draft></p>
+      <div className="samples">
+        {["an airport transfer", "a day excursion", "a safari"].map(topic => (
+          <figure key={topic}>
+            <blockquote>A guest’s own words about {topic} will appear here.</blockquote>
+            <figcaption>Sample review · Guest name</figcaption>
+          </figure>
+        ))}
+      </div>
+      </div>
+    </section>
+  );
 }

@@ -1,6 +1,0 @@
-{
-  "routes": [
-    { "path": "/", "title": "Transport & Tours Kenya — Go further" },
-    { "path": "/404", "title": "Page not found" }
-  ]
-}
